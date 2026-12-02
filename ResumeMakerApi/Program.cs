@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using ResumeMakerApi.Consts.Database;
+using ResumeMakerApi.Controllers;
 using ResumeMakerApi.Data.Database;
 using ResumeMakerApi.Database.Context;
 using ResumeMakerApi.Services.Database;
@@ -8,9 +9,8 @@ using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+Controllers.Initialize(builder);
 
-builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -55,6 +55,8 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+Controllers.Build(app);
+
 app.UseCors("AllowAll");
 
 // Configure the HTTP request pipeline.
@@ -67,7 +69,5 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
-
-app.MapControllers();
 
 app.Run();
