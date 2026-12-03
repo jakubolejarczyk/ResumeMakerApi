@@ -8,6 +8,7 @@ public static class InitServices
         builder.Services.AddScoped<ResumesService>();
         builder.Services.AddScoped<EducationsService>();
         builder.Services.AddScoped<SkillsService>();
+        builder.Services.AddScoped<LinksService>();
     }
 
     public static void Build(WebApplication app)
