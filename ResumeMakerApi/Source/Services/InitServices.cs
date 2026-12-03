@@ -5,6 +5,7 @@ public static class InitServices
     public static void Init(WebApplicationBuilder builder)
     {
         builder.Services.AddScoped<UsersService>();
+        builder.Services.AddScoped<ResumesService>();
     }
 
     public static void Build(WebApplication app)
