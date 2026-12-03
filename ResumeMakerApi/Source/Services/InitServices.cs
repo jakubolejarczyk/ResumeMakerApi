@@ -9,6 +9,7 @@ public static class InitServices
         builder.Services.AddScoped<EducationsService>();
         builder.Services.AddScoped<SkillsService>();
         builder.Services.AddScoped<LinksService>();
+        builder.Services.AddScoped<ExperiencesService>();
     }
 
     public static void Build(WebApplication app)
