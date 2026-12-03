@@ -4,12 +4,12 @@ using ResumeMakerApi.Data.Database;
 using ResumeMakerApi.Database.Context;
 using ResumeMakerApi.Services.Database;
 using ResumeMakerApi.Services.Logic;
-using ResumeMakerApi.Source.Controllers;
+using ResumeMakerApi.Source;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-Controllers.Initialize(builder);
+InitSource.Init(builder);
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -55,7 +55,7 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-Controllers.Build(app);
+InitSource.Build(app);
 
 app.UseCors("AllowAll");
 

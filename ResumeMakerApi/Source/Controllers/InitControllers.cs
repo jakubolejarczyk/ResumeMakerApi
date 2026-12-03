@@ -1,8 +1,8 @@
 ﻿namespace ResumeMakerApi.Source.Controllers;
 
-public static class Controllers
+public static class InitControllers
 {
-    public static void Initialize(WebApplicationBuilder builder)
+    public static void Init(WebApplicationBuilder builder)
     {
         builder.Services.AddControllers();
     }
