@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using ResumeMakerApi.Consts.Database;
-using ResumeMakerApi.Controllers;
 using ResumeMakerApi.Data.Database;
 using ResumeMakerApi.Database.Context;
 using ResumeMakerApi.Services.Database;
 using ResumeMakerApi.Services.Logic;
+using ResumeMakerApi.Source.Controllers;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);

@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace ResumeMakerApi.Controllers;
+namespace ResumeMakerApi.Source.Controllers;
 
 [ApiController]
 [Route("[controller]")]

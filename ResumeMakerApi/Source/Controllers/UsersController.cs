@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using ResumeMakerApi.Dtos.Requests;
-using ResumeMakerApi.Dtos.Responses;
+using ResumeMakerApi.Source.Dtos.Requests;
+using ResumeMakerApi.Source.Dtos.Responses;
 
-namespace ResumeMakerApi.Controllers;
+namespace ResumeMakerApi.Source.Controllers;
 
 [ApiController]
 [Route("[controller]")]

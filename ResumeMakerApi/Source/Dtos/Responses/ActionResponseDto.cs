@@ -1,4 +1,4 @@
-﻿namespace ResumeMakerApi.Dtos.Responses;
+﻿namespace ResumeMakerApi.Source.Dtos.Responses;
 
 public class ActionResponseDto
 {

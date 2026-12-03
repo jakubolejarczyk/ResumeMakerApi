@@ -1,4 +1,4 @@
-﻿namespace ResumeMakerApi.Controllers;
+﻿namespace ResumeMakerApi.Source.Controllers;
 
 public static class Controllers
 {

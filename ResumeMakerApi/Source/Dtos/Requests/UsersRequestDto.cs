@@ -1,4 +1,4 @@
-﻿namespace ResumeMakerApi.Dtos.Requests;
+﻿namespace ResumeMakerApi.Source.Dtos.Requests;
 
 public class UsersRequestDto
 {

@@ -1,17 +1,17 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace ResumeMakerApi.Controllers;
+namespace ResumeMakerApi.Source.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-public class SkillsController : ControllerBase
+public class ExperiencesController : ControllerBase
 {
     [HttpPost("select/{id}")]
     public IActionResult Select(int id)
     {
         return Ok(new
         {
-            Message = "Skills: select: " + id
+            Message = "Experiences: select: " + id
         });
     }
 
@@ -20,7 +20,7 @@ public class SkillsController : ControllerBase
     {
         return Ok(new
         {
-            Message = "Skills: deselect: " + id
+            Message = "Experiences: deselect: " + id
         });
     }
 
@@ -29,7 +29,7 @@ public class SkillsController : ControllerBase
     {
         return Ok(new
         {
-            Message = "Skills: read by id: " + id
+            Message = "Experiences: read by id: " + id
         });
     }
 
@@ -38,7 +38,7 @@ public class SkillsController : ControllerBase
     {
         return Ok(new
         {
-            Message = "Skills: read by parent id: " + id
+            Message = "Experiences: read by parent id: " + id
         });
     }
 
@@ -47,7 +47,7 @@ public class SkillsController : ControllerBase
     {
         return Ok(new
         {
-            Message = "Skills: read all"
+            Message = "Experiences: read all"
         });
     }
 
@@ -56,7 +56,7 @@ public class SkillsController : ControllerBase
     {
         return Ok(new
         {
-            Message = "Skills: create"
+            Message = "Experiences: create"
         });
     }
 
@@ -65,7 +65,7 @@ public class SkillsController : ControllerBase
     {
         return Ok(new
         {
-            Message = "Skills: update: " + id
+            Message = "Experiences: update: " + id
         });
     }
 
@@ -74,7 +74,7 @@ public class SkillsController : ControllerBase
     {
         return Ok(new
         {
-            Message = "Skills: delete: " + id
+            Message = "Experiences: delete: " + id
         });
     }
 
@@ -83,7 +83,7 @@ public class SkillsController : ControllerBase
     {
         return Ok(new
         {
-            Message = "Skills: move up " + id
+            Message = "Experiences: move up " + id
         });
     }
 
@@ -92,7 +92,7 @@ public class SkillsController : ControllerBase
     {
         return Ok(new
         {
-            Message = "Skills: move down: " + id
+            Message = "Experiences: move down: " + id
         });
     }
 }
