@@ -22,7 +22,7 @@ public class ExperiencesController(ExperiencesService service) : ControllerBase
     }
 
     [HttpGet("parent/{id}")]
-    public ActionResult<PayloadResponseDto<List<SkillsResponseDto>>> ReadByParentId(int id)
+    public ActionResult<PayloadResponseDto<List<ExperiencesResponseDto>>> ReadByParentId(int id)
     {
         return Ok(service.ReadByParentId(id));
     }
