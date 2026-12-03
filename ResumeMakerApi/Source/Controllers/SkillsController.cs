@@ -1,98 +1,59 @@
 using Microsoft.AspNetCore.Mvc;
+using ResumeMakerApi.Source.Dtos.Requests;
+using ResumeMakerApi.Source.Dtos.Responses;
+using ResumeMakerApi.Source.Services;
 
 namespace ResumeMakerApi.Source.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-public class SkillsController : ControllerBase
+public class SkillsController(SkillsService service) : ControllerBase
 {
     [HttpPost("select/{id}")]
-    public IActionResult Select(int id)
+    public ActionResult<ActionResponseDto> Select(int id)
     {
-        return Ok(new
-        {
-            Message = "Skills: select: " + id
-        });
+        return Ok(service.Select(id));
     }
 
     [HttpPost("deselect/{id}")]
-    public IActionResult Deselect(int id)
+    public ActionResult<ActionResponseDto> Deselect(int id)
     {
-        return Ok(new
-        {
-            Message = "Skills: deselect: " + id
-        });
-    }
-
-    [HttpGet("{id}")]
-    public IActionResult ReadById(int id)
-    {
-        return Ok(new
-        {
-            Message = "Skills: read by id: " + id
-        });
+        return Ok(service.Deselect(id));
     }
 
     [HttpGet("parent/{id}")]
-    public IActionResult ReadByParentId(int id)
+    public ActionResult<PayloadResponseDto<List<SkillsResponseDto>>> ReadByParentId(int id)
     {
-        return Ok(new
-        {
-            Message = "Skills: read by parent id: " + id
-        });
-    }
-
-    [HttpGet]
-    public IActionResult ReadAll()
-    {
-        return Ok(new
-        {
-            Message = "Skills: read all"
-        });
+        return Ok(service.ReadByParentId(id));
     }
 
     [HttpPost]
-    public IActionResult Create()
+    public ActionResult<ActionResponseDto> Create([FromBody] SkillsRequestDto skillsRequestDto)
     {
-        return Ok(new
-        {
-            Message = "Skills: create"
-        });
+        return Ok(service.Create(skillsRequestDto));
     }
 
     [HttpPut("{id}")]
-    public IActionResult Update(int id)
+    public ActionResult<ActionResponseDto> Update(int id)
     {
-        return Ok(new
-        {
-            Message = "Skills: update: " + id
-        });
+        return Ok(service.Update(id));
     }
 
     [HttpDelete("{id}")]
-    public IActionResult Delete(int id)
+    public ActionResult<ActionResponseDto> Delete(int id)
     {
-        return Ok(new
-        {
-            Message = "Skills: delete: " + id
-        });
+        return Ok(service.Delete(id));
     }
 
     [HttpPost("move-up/{id}")]
-    public IActionResult MoveUp(int id)
+    public ActionResult<ActionResponseDto> MoveUp(int id)
     {
-        return Ok(new
-        {
-            Message = "Skills: move up " + id
-        });
+        return Ok(service.MoveUp(id));
     }
 
     [HttpPost("move-down/{id}")]
-    public IActionResult MoveDown(int id)
+    public ActionResult<ActionResponseDto> MoveDown(int id)
     {
-        return Ok(new
-        {
-            Message = "Skills: move down: " + id
-        });
+        return Ok(service.MoveDown(id));
     }
 }
