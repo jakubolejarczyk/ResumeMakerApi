@@ -1,14 +1,14 @@
-﻿namespace ResumeMakerApi.Models.Database.Data;
+﻿//namespace ResumeMakerApi.Models.Database.Data;
 
-public class UserDataDatabaseModel
-{
-    public required string FirstName { get; set; }
+//public class UserDataDatabaseModel
+//{
+//    public required string FirstName { get; set; }
 
-    public required string LastName { get; set; }
+//    public required string LastName { get; set; }
 
-    public required string PhoneNumber { get; set; }
+//    public required string PhoneNumber { get; set; }
 
-    public required string Email { get; set; }
+//    public required string Email { get; set; }
 
-    public required string[] Links { get; set; }
-}
+//    public required string[] Links { get; set; }
+//}
