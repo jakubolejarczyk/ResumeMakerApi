@@ -8,4 +8,6 @@ public class DatabaseContext(DbContextOptions<DatabaseContext> options) : DbCont
     public DbSet<UsersDatabaseModel> Users => Set<UsersDatabaseModel>();
 
     public DbSet<LinksDatabaseModel> Links => Set<LinksDatabaseModel>();
+
+    public DbSet<ResumesDatabaseModel> Resumes => Set<ResumesDatabaseModel>();
 }

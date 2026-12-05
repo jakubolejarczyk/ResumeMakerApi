@@ -23,4 +23,6 @@ public class UsersDatabaseModel
     public required DateTime UpdatedAt { get; set; }
     
     public required ICollection<LinksDatabaseModel> Links { get; set; }
+
+    public required ICollection<ResumesDatabaseModel> Resumes { get; set; }
 }

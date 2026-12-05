@@ -16,7 +16,7 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261205195854_Init";
+    public override string LastMigrationId => "20261205203717_Init";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -63,6 +63,45 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
                 b.HasIndex("UserId");
 
                 b.ToTable("Links");
+            });
+
+        modelBuilder.Entity("ResumeMakerApi.Source.Databases.Models.ResumesDatabaseModel", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("JobTitle")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<int>("Order")
+                    .HasColumnType("int");
+
+                b.Property<string>("Summary")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<int>("UserId")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId");
+
+                b.ToTable("Resumes");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Databases.Models.UsersDatabaseModel", b =>
@@ -122,9 +161,22 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
                 b.Navigation("User");
             });
 
+        modelBuilder.Entity("ResumeMakerApi.Source.Databases.Models.ResumesDatabaseModel", b =>
+            {
+                b.HasOne("ResumeMakerApi.Source.Databases.Models.UsersDatabaseModel", "User")
+                    .WithMany("Resumes")
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("User");
+            });
+
         modelBuilder.Entity("ResumeMakerApi.Source.Databases.Models.UsersDatabaseModel", b =>
             {
                 b.Navigation("Links");
+
+                b.Navigation("Resumes");
             });
 #pragma warning restore 612, 618
     }

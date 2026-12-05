@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace ResumeMakerApi.Migrations;
 
 /// <inheritdoc />
-public partial class _20261205195854_Init : Migration
+public partial class _20261205203717_Init : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -57,9 +57,39 @@ public partial class _20261205195854_Init : Migration
                     onDelete: ReferentialAction.Cascade);
             });
 
+        migrationBuilder.CreateTable(
+            name: "Resumes",
+            columns: table => new
+            {
+                Id = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                JobTitle = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                Summary = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                Order = table.Column<int>(type: "int", nullable: false),
+                CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                UserId = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Resumes", x => x.Id);
+                table.ForeignKey(
+                    name: "FK_Resumes_Users_UserId",
+                    column: x => x.UserId,
+                    principalTable: "Users",
+                    principalColumn: "Id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
         migrationBuilder.CreateIndex(
             name: "IX_Links_UserId",
             table: "Links",
+            column: "UserId");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Resumes_UserId",
+            table: "Resumes",
             column: "UserId");
     }
 
@@ -68,6 +98,9 @@ public partial class _20261205195854_Init : Migration
     {
         migrationBuilder.DropTable(
             name: "Links");
+
+        migrationBuilder.DropTable(
+            name: "Resumes");
 
         migrationBuilder.DropTable(
             name: "Users");

@@ -12,8 +12,8 @@ using ResumeMakerApi.Source.Databases.Contexts;
 namespace ResumeMakerApi.Migrations;
 
 [DbContext(typeof(DatabaseContext))]
-[Migration("20261205195854_Init")]
-partial class _20261205195854_Init
+[Migration("20261205203717_Init")]
+partial class _20261205203717_Init
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -61,6 +61,45 @@ partial class _20261205195854_Init
                 b.HasIndex("UserId");
 
                 b.ToTable("Links");
+            });
+
+        modelBuilder.Entity("ResumeMakerApi.Source.Databases.Models.ResumesDatabaseModel", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("JobTitle")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<int>("Order")
+                    .HasColumnType("int");
+
+                b.Property<string>("Summary")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<int>("UserId")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId");
+
+                b.ToTable("Resumes");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Databases.Models.UsersDatabaseModel", b =>
@@ -120,9 +159,22 @@ partial class _20261205195854_Init
                 b.Navigation("User");
             });
 
+        modelBuilder.Entity("ResumeMakerApi.Source.Databases.Models.ResumesDatabaseModel", b =>
+            {
+                b.HasOne("ResumeMakerApi.Source.Databases.Models.UsersDatabaseModel", "User")
+                    .WithMany("Resumes")
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("User");
+            });
+
         modelBuilder.Entity("ResumeMakerApi.Source.Databases.Models.UsersDatabaseModel", b =>
             {
                 b.Navigation("Links");
+
+                b.Navigation("Resumes");
             });
 #pragma warning restore 612, 618
     }
