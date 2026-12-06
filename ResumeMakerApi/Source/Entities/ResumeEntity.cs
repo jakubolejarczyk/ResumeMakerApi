@@ -2,4 +2,21 @@
 
 public class ResumeEntity
 {
+    // Primary key
+    public int ResumeId { get; set; }
+
+    public string Name { get; set; } = string.Empty;
+
+    public string JobTitle { get; set; } = string.Empty;
+
+    public string Summary { get; set; } = string.Empty;
+
+    public int Order { get; set; }
+
+    public DateTime CreatedAt { get; set; }
+
+    public DateTime UpdatedAt { get; set; }
+
+    // Foreign key
+    public int UserId { get; set; }
 }
