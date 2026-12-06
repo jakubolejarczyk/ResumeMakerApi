@@ -1,13 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ResumeMakerApi.Source.Databases.Models;
+using ResumeMakerApi.Source.Entities;
 
 namespace ResumeMakerApi.Source.Databases.Contexts;
 
 public class DatabaseContext(DbContextOptions<DatabaseContext> options) : DbContext(options)
 {
-    public DbSet<UsersDatabaseModel> Users => Set<UsersDatabaseModel>();
+    public DbSet<UsersEntity> Users => Set<UsersEntity>();
 
-    public DbSet<LinksDatabaseModel> Links => Set<LinksDatabaseModel>();
+    public DbSet<LinksEntity> Links => Set<LinksEntity>();
 
     public DbSet<ResumesDatabaseModel> Resumes => Set<ResumesDatabaseModel>();
 }
