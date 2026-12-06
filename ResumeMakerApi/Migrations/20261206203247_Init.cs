@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace ResumeMakerApi.Migrations;
 
 /// <inheritdoc />
-public partial class _20261206201026_Init : Migration
+public partial class _20261206203247_Init : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -15,7 +15,7 @@ public partial class _20261206201026_Init : Migration
             name: "Companies",
             columns: table => new
             {
-                Id = table.Column<int>(type: "int", nullable: false)
+                CompanyId = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
                 Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 JobTitle = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -34,14 +34,14 @@ public partial class _20261206201026_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Companies", x => x.Id);
+                table.PrimaryKey("PK_Companies", x => x.CompanyId);
             });
 
         migrationBuilder.CreateTable(
             name: "Educations",
             columns: table => new
             {
-                Id = table.Column<int>(type: "int", nullable: false)
+                EducationId = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
                 InstitutionName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 FieldOfStudy = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -55,14 +55,14 @@ public partial class _20261206201026_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Educations", x => x.Id);
+                table.PrimaryKey("PK_Educations", x => x.EducationId);
             });
 
         migrationBuilder.CreateTable(
             name: "ExperienceDescriptions",
             columns: table => new
             {
-                Id = table.Column<int>(type: "int", nullable: false)
+                ExperienceDescriptionId = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
                 Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Order = table.Column<int>(type: "int", nullable: false),
@@ -72,14 +72,14 @@ public partial class _20261206201026_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_ExperienceDescriptions", x => x.Id);
+                table.PrimaryKey("PK_ExperienceDescriptions", x => x.ExperienceDescriptionId);
             });
 
         migrationBuilder.CreateTable(
             name: "Experiences",
             columns: table => new
             {
-                Id = table.Column<int>(type: "int", nullable: false)
+                ExperienceId = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
                 CompanyName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 JobTitle = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -92,14 +92,14 @@ public partial class _20261206201026_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Experiences", x => x.Id);
+                table.PrimaryKey("PK_Experiences", x => x.ExperienceId);
             });
 
         migrationBuilder.CreateTable(
             name: "Links",
             columns: table => new
             {
-                Id = table.Column<int>(type: "int", nullable: false)
+                LinkId = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
                 Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Url = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -111,14 +111,14 @@ public partial class _20261206201026_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Links", x => x.Id);
+                table.PrimaryKey("PK_Links", x => x.LinkId);
             });
 
         migrationBuilder.CreateTable(
             name: "Resumes",
             columns: table => new
             {
-                Id = table.Column<int>(type: "int", nullable: false)
+                ResumeId = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
                 Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 JobTitle = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -130,14 +130,14 @@ public partial class _20261206201026_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Resumes", x => x.Id);
+                table.PrimaryKey("PK_Resumes", x => x.ResumeId);
             });
 
         migrationBuilder.CreateTable(
             name: "SkillCategories",
             columns: table => new
             {
-                Id = table.Column<int>(type: "int", nullable: false)
+                SkillCategoryId = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
                 Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Order = table.Column<int>(type: "int", nullable: false),
@@ -147,14 +147,14 @@ public partial class _20261206201026_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_SkillCategories", x => x.Id);
+                table.PrimaryKey("PK_SkillCategories", x => x.SkillCategoryId);
             });
 
         migrationBuilder.CreateTable(
             name: "Skills",
             columns: table => new
             {
-                Id = table.Column<int>(type: "int", nullable: false)
+                SkillId = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
                 Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Order = table.Column<int>(type: "int", nullable: false),
@@ -164,14 +164,14 @@ public partial class _20261206201026_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Skills", x => x.Id);
+                table.PrimaryKey("PK_Skills", x => x.SkillId);
             });
 
         migrationBuilder.CreateTable(
             name: "Users",
             columns: table => new
             {
-                Id = table.Column<int>(type: "int", nullable: false)
+                UserId = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
                 FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -185,7 +185,7 @@ public partial class _20261206201026_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Users", x => x.Id);
+                table.PrimaryKey("PK_Users", x => x.UserId);
             });
     }
 

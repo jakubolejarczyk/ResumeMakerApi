@@ -1,8 +1,11 @@
-﻿namespace ResumeMakerApi.Source.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace ResumeMakerApi.Source.Entities;
 
 public class EducationEntity
 {
-    public int Id { get; set; }
+    [Key]
+    public int EducationId { get; set; }
 
     public string InstitutionName { get; set; } = string.Empty;
 

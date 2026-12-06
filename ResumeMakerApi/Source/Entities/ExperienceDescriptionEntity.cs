@@ -1,8 +1,11 @@
-﻿namespace ResumeMakerApi.Source.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace ResumeMakerApi.Source.Entities;
 
 public class ExperienceDescriptionEntity
 {
-    public int Id { get; set; }
+    [Key]
+    public int ExperienceDescriptionId { get; set; }
 
     public string Description { get; set; } = string.Empty;
 

@@ -1,8 +1,11 @@
-﻿namespace ResumeMakerApi.Source.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace ResumeMakerApi.Source.Entities;
 
 public class LinkEntity
 {
-    public int Id { get; set; }
+    [Key]
+    public int LinkId { get; set; }
 
     public string Name { get; set; } = string.Empty;
 

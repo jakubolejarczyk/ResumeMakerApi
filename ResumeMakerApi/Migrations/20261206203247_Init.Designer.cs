@@ -12,8 +12,8 @@ using ResumeMakerApi.Source.Contexts;
 namespace ResumeMakerApi.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261206201026_Init")]
-partial class _20261206201026_Init
+[Migration("20261206203247_Init")]
+partial class _20261206203247_Init
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -27,11 +27,11 @@ partial class _20261206201026_Init
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.CompanyEntity", b =>
             {
-                var id = b.Property<int>("Id")
+                var companyId = b.Property<int>("CompanyId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(companyId);
 
                 b.Property<string>("ApplicationStatus")
                     .IsRequired()
@@ -83,18 +83,18 @@ partial class _20261206201026_Init
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
-                b.HasKey("Id");
+                b.HasKey("CompanyId");
 
                 b.ToTable("Companies");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.EducationEntity", b =>
             {
-                var id = b.Property<int>("Id")
+                var educationId = b.Property<int>("EducationId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(educationId);
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2");
@@ -126,18 +126,18 @@ partial class _20261206201026_Init
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2");
 
-                b.HasKey("Id");
+                b.HasKey("EducationId");
 
                 b.ToTable("Educations");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.ExperienceDescriptionEntity", b =>
             {
-                var id = b.Property<int>("Id")
+                var experienceDescriptionId = b.Property<int>("ExperienceDescriptionId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(experienceDescriptionId);
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2");
@@ -155,18 +155,18 @@ partial class _20261206201026_Init
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2");
 
-                b.HasKey("Id");
+                b.HasKey("ExperienceDescriptionId");
 
                 b.ToTable("ExperienceDescriptions");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.ExperienceEntity", b =>
             {
-                var id = b.Property<int>("Id")
+                var experienceId = b.Property<int>("ExperienceId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(experienceId);
 
                 b.Property<string>("CompanyName")
                     .IsRequired()
@@ -194,18 +194,18 @@ partial class _20261206201026_Init
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2");
 
-                b.HasKey("Id");
+                b.HasKey("ExperienceId");
 
                 b.ToTable("Experiences");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.LinkEntity", b =>
             {
-                var id = b.Property<int>("Id")
+                var linkId = b.Property<int>("LinkId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(linkId);
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2");
@@ -230,18 +230,18 @@ partial class _20261206201026_Init
                 b.Property<int>("UserId")
                     .HasColumnType("int");
 
-                b.HasKey("Id");
+                b.HasKey("LinkId");
 
                 b.ToTable("Links");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.ResumeEntity", b =>
             {
-                var id = b.Property<int>("Id")
+                var resumeId = b.Property<int>("ResumeId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(resumeId);
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2");
@@ -267,18 +267,18 @@ partial class _20261206201026_Init
                 b.Property<int>("UserId")
                     .HasColumnType("int");
 
-                b.HasKey("Id");
+                b.HasKey("ResumeId");
 
                 b.ToTable("Resumes");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.SkillCategoryEntity", b =>
             {
-                var id = b.Property<int>("Id")
+                var skillCategoryId = b.Property<int>("SkillCategoryId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(skillCategoryId);
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2");
@@ -296,18 +296,18 @@ partial class _20261206201026_Init
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2");
 
-                b.HasKey("Id");
+                b.HasKey("SkillCategoryId");
 
                 b.ToTable("SkillCategories");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.SkillEntity", b =>
             {
-                var id = b.Property<int>("Id")
+                var skillId = b.Property<int>("SkillId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(skillId);
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2");
@@ -325,18 +325,18 @@ partial class _20261206201026_Init
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2");
 
-                b.HasKey("Id");
+                b.HasKey("SkillId");
 
                 b.ToTable("Skills");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.UserEntity", b =>
             {
-                var id = b.Property<int>("Id")
+                var userId = b.Property<int>("UserId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(userId);
 
                 b.Property<string>("City")
                     .IsRequired()
@@ -371,7 +371,7 @@ partial class _20261206201026_Init
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2");
 
-                b.HasKey("Id");
+                b.HasKey("UserId");
 
                 b.ToTable("Users");
             });
