@@ -2,8 +2,7 @@
 
 public class ResumeEntity
 {
-    // Primary key
-    public int ResumeId { get; set; }
+    public int Id { get; set; }
 
     public string Name { get; set; } = string.Empty;
 
@@ -17,6 +16,13 @@ public class ResumeEntity
 
     public DateTime UpdatedAt { get; set; }
 
-    // Foreign key
     public int UserId { get; set; }
+
+    public UserEntity User = null!;
+
+    public ICollection<SkillCategoryEntity> SkillCategories = [];
+
+    public ICollection<EducationEntity> Educations = [];
+
+    public ICollection<ExperienceEntity> Experiences = [];
 }

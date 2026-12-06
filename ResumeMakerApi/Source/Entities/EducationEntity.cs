@@ -2,8 +2,7 @@
 
 public class EducationEntity
 {
-    // Primary key
-    public int EducationId { get; set; }
+    public int Id { get; set; }
 
     public string InstitutionName { get; set; } = string.Empty;
 
@@ -21,6 +20,7 @@ public class EducationEntity
 
     public DateTime UpdatedAt { get; set; }
 
-    // Foreign key
     public int ResumeId { get; set; }
+
+    public ResumeEntity Resume = null!;
 }

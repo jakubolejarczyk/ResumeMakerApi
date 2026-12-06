@@ -2,8 +2,7 @@
 
 public class UserEntity
 {
-    // Primary key
-    public int UserId { get; set; }
+    public int Id { get; set; }
 
     public string FirstName { get; set; } = string.Empty;
 
@@ -22,4 +21,10 @@ public class UserEntity
     public DateTime CreatedAt { get; set; }
 
     public DateTime UpdatedAt { get; set; }
+
+    public ICollection<ResumeEntity> Resumes = [];
+
+    public ICollection<LinkEntity> Links = [];
+
+    public ICollection<CompanyEntity> Companies = [];
 }

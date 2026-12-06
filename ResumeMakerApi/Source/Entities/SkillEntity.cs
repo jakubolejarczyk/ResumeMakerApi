@@ -2,8 +2,7 @@
 
 public class SkillEntity
 {
-    // Primary key
-    public int SkillId { get; set; }
+    public int Id { get; set; }
 
     public string Name { get; set; } = string.Empty;
 
@@ -13,6 +12,7 @@ public class SkillEntity
 
     public DateTime UpdatedAt { get; set; }
 
-    // Foreign key
     public int SkillCategoryId { get; set; }
+
+    public SkillCategoryEntity SkillCategory = null!;
 }

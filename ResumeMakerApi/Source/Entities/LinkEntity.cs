@@ -2,8 +2,7 @@
 
 public class LinkEntity
 {
-    // Primary key
-    public int LinkId { get; set; }
+    public int Id { get; set; }
 
     public string Name { get; set; } = string.Empty;
 
@@ -17,6 +16,7 @@ public class LinkEntity
 
     public DateTime UpdatedAt { get; set; }
 
-    // Foreign key
     public int UserId { get; set; }
+
+    public UserEntity User = null!;
 }

@@ -1,5 +1,5 @@
-﻿using ResumeMakerApi.Source.Controllers;
-using ResumeMakerApi.Source.Databases;
+﻿using ResumeMakerApi.Source.Contexts;
+using ResumeMakerApi.Source.Controllers;
 using ResumeMakerApi.Source.Services;
 
 namespace ResumeMakerApi.Source;
@@ -8,8 +8,8 @@ public static class InitSource
 {
     public static void Init(WebApplicationBuilder builder)
     {
+        InitContexts.Init(builder);
         InitControllers.Init(builder);
-        InitDatabases.Init(builder);
         InitServices.Init(builder);
     }
 

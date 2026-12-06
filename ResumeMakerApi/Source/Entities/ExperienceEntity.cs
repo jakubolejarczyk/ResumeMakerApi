@@ -2,8 +2,7 @@
 
 public class ExperienceEntity
 {
-    // Primary key
-    public int ExperienceId { get; set; }
+    public int Id { get; set; }
 
     public string CompanyName { get; set; } = string.Empty;
 
@@ -19,6 +18,9 @@ public class ExperienceEntity
 
     public DateTime UpdatedAt { get; set; }
 
-    // Foreign key
     public int ResumeId { get; set; }
+
+    public ResumeEntity Resume = null!;
+
+    public ICollection<ExperienceDescriptionEntity> ExperienceDescriptions = [];
 }

@@ -2,8 +2,7 @@
 
 public class ExperienceDescriptionEntity
 {
-    // Primary key
-    public int ExperienceDescriptionId { get; set; }
+    public int Id { get; set; }
 
     public string Description { get; set; } = string.Empty;
 
@@ -13,6 +12,7 @@ public class ExperienceDescriptionEntity
 
     public DateTime UpdatedAt { get; set; }
 
-    // Foreign key
     public int ExperienceId { get; set; }
+
+    public ExperienceEntity Experience = null!;
 }
