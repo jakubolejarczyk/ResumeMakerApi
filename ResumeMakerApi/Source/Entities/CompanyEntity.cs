@@ -65,6 +65,7 @@ public class CompanyEntity
 
     [Column("user_id", Order = 14)]
     [Required]
+    [ForeignKey(nameof(UserEntity))]
     public int UserId { get; set; }
 
     public UserEntity User { get; set; } = null!;

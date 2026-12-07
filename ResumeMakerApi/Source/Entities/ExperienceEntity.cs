@@ -40,6 +40,7 @@ public class ExperienceEntity
 
     [Column("resume_id", Order = 8)]
     [Required]
+    [ForeignKey(nameof(ResumeEntity))]
     public int ResumeId { get; set; }
 
     public ResumeEntity Resume { get; set; } = null!;

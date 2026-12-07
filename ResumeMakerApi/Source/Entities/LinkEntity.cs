@@ -37,6 +37,7 @@ public class LinkEntity
 
     [Column("user_id", Order = 7)]
     [Required]
+    [ForeignKey(nameof(UserEntity))]
     public int UserId { get; set; }
 
     public UserEntity User { get; set; } = null!;

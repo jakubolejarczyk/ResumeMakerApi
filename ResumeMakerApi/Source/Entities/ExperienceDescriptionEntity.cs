@@ -29,6 +29,7 @@ public class ExperienceDescriptionEntity
 
     [Column("experience_id", Order = 5)]
     [Required]
+    [ForeignKey(nameof(ExperienceEntity))]
     public int ExperienceId { get; set; }
 
     public ExperienceEntity Experience { get; set; } = null!;

@@ -44,6 +44,7 @@ public class EducationEntity
 
     [Column("resume_id", Order = 9)]
     [Required]
+    [ForeignKey(nameof(ResumeEntity))]
     public int ResumeId { get; set; }
 
     public ResumeEntity Resume { get; set; } = null!;

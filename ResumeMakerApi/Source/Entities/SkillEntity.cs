@@ -29,6 +29,7 @@ public class SkillEntity
 
     [Column("skill_category_id", Order = 5)]
     [Required]
+    [ForeignKey(nameof(SkillCategoryEntity))]
     public int SkillCategoryId { get; set; }
 
     public SkillCategoryEntity SkillCategory { get; set; } = null!;
