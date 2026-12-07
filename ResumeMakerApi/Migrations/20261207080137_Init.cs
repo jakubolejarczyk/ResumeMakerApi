@@ -6,13 +6,17 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace ResumeMakerApi.Migrations;
 
 /// <inheritdoc />
-public partial class _20261206203247_Init : Migration
+public partial class _20261207080137_Init : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
     {
+        migrationBuilder.EnsureSchema(
+            name: "rma");
+
         migrationBuilder.CreateTable(
-            name: "Companies",
+            name: "companies",
+            schema: "rma",
             columns: table => new
             {
                 CompanyId = table.Column<int>(type: "int", nullable: false)
@@ -34,11 +38,12 @@ public partial class _20261206203247_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Companies", x => x.CompanyId);
+                table.PrimaryKey("PK_companies", x => x.CompanyId);
             });
 
         migrationBuilder.CreateTable(
-            name: "Educations",
+            name: "educatiions",
+            schema: "rma",
             columns: table => new
             {
                 EducationId = table.Column<int>(type: "int", nullable: false)
@@ -55,11 +60,12 @@ public partial class _20261206203247_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Educations", x => x.EducationId);
+                table.PrimaryKey("PK_educatiions", x => x.EducationId);
             });
 
         migrationBuilder.CreateTable(
-            name: "ExperienceDescriptions",
+            name: "experience_descriptions",
+            schema: "rma",
             columns: table => new
             {
                 ExperienceDescriptionId = table.Column<int>(type: "int", nullable: false)
@@ -72,11 +78,12 @@ public partial class _20261206203247_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_ExperienceDescriptions", x => x.ExperienceDescriptionId);
+                table.PrimaryKey("PK_experience_descriptions", x => x.ExperienceDescriptionId);
             });
 
         migrationBuilder.CreateTable(
-            name: "Experiences",
+            name: "experiences",
+            schema: "rma",
             columns: table => new
             {
                 ExperienceId = table.Column<int>(type: "int", nullable: false)
@@ -92,11 +99,12 @@ public partial class _20261206203247_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Experiences", x => x.ExperienceId);
+                table.PrimaryKey("PK_experiences", x => x.ExperienceId);
             });
 
         migrationBuilder.CreateTable(
-            name: "Links",
+            name: "links",
+            schema: "rma",
             columns: table => new
             {
                 LinkId = table.Column<int>(type: "int", nullable: false)
@@ -111,11 +119,12 @@ public partial class _20261206203247_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Links", x => x.LinkId);
+                table.PrimaryKey("PK_links", x => x.LinkId);
             });
 
         migrationBuilder.CreateTable(
-            name: "Resumes",
+            name: "resumes",
+            schema: "rma",
             columns: table => new
             {
                 ResumeId = table.Column<int>(type: "int", nullable: false)
@@ -130,11 +139,12 @@ public partial class _20261206203247_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Resumes", x => x.ResumeId);
+                table.PrimaryKey("PK_resumes", x => x.ResumeId);
             });
 
         migrationBuilder.CreateTable(
-            name: "SkillCategories",
+            name: "skill_categories",
+            schema: "rma",
             columns: table => new
             {
                 SkillCategoryId = table.Column<int>(type: "int", nullable: false)
@@ -147,11 +157,12 @@ public partial class _20261206203247_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_SkillCategories", x => x.SkillCategoryId);
+                table.PrimaryKey("PK_skill_categories", x => x.SkillCategoryId);
             });
 
         migrationBuilder.CreateTable(
-            name: "Skills",
+            name: "skills",
+            schema: "rma",
             columns: table => new
             {
                 SkillId = table.Column<int>(type: "int", nullable: false)
@@ -164,11 +175,12 @@ public partial class _20261206203247_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Skills", x => x.SkillId);
+                table.PrimaryKey("PK_skills", x => x.SkillId);
             });
 
         migrationBuilder.CreateTable(
-            name: "Users",
+            name: "users",
+            schema: "rma",
             columns: table => new
             {
                 UserId = table.Column<int>(type: "int", nullable: false)
@@ -185,7 +197,7 @@ public partial class _20261206203247_Init : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Users", x => x.UserId);
+                table.PrimaryKey("PK_users", x => x.UserId);
             });
     }
 
@@ -193,30 +205,39 @@ public partial class _20261206203247_Init : Migration
     protected override void Down(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.DropTable(
-            name: "Companies");
+            name: "companies",
+            schema: "rma");
 
         migrationBuilder.DropTable(
-            name: "Educations");
+            name: "educatiions",
+            schema: "rma");
 
         migrationBuilder.DropTable(
-            name: "ExperienceDescriptions");
+            name: "experience_descriptions",
+            schema: "rma");
 
         migrationBuilder.DropTable(
-            name: "Experiences");
+            name: "experiences",
+            schema: "rma");
 
         migrationBuilder.DropTable(
-            name: "Links");
+            name: "links",
+            schema: "rma");
 
         migrationBuilder.DropTable(
-            name: "Resumes");
+            name: "resumes",
+            schema: "rma");
 
         migrationBuilder.DropTable(
-            name: "SkillCategories");
+            name: "skill_categories",
+            schema: "rma");
 
         migrationBuilder.DropTable(
-            name: "Skills");
+            name: "skills",
+            schema: "rma");
 
         migrationBuilder.DropTable(
-            name: "Users");
+            name: "users",
+            schema: "rma");
     }
 }

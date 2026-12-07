@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206203247_Init";
+    public override string LastMigrationId => "20261207080137_Init";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -87,7 +87,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("CompanyId");
 
-                b.ToTable("Companies");
+                b.ToTable("companies", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.EducationEntity", b =>
@@ -130,7 +130,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("EducationId");
 
-                b.ToTable("Educations");
+                b.ToTable("educatiions", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.ExperienceDescriptionEntity", b =>
@@ -159,7 +159,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("ExperienceDescriptionId");
 
-                b.ToTable("ExperienceDescriptions");
+                b.ToTable("experience_descriptions", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.ExperienceEntity", b =>
@@ -198,7 +198,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("ExperienceId");
 
-                b.ToTable("Experiences");
+                b.ToTable("experiences", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.LinkEntity", b =>
@@ -234,7 +234,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("LinkId");
 
-                b.ToTable("Links");
+                b.ToTable("links", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.ResumeEntity", b =>
@@ -271,7 +271,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("ResumeId");
 
-                b.ToTable("Resumes");
+                b.ToTable("resumes", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.SkillCategoryEntity", b =>
@@ -300,7 +300,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("SkillCategoryId");
 
-                b.ToTable("SkillCategories");
+                b.ToTable("skill_categories", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.SkillEntity", b =>
@@ -329,7 +329,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("SkillId");
 
-                b.ToTable("Skills");
+                b.ToTable("skills", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.UserEntity", b =>
@@ -375,7 +375,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("UserId");
 
-                b.ToTable("Users");
+                b.ToTable("users", "rma");
             });
 #pragma warning restore 612, 618
     }

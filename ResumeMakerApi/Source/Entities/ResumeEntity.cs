@@ -1,7 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ResumeMakerApi.Source.Entities;
 
+[Table("resumes", Schema = "rma")]
 public class ResumeEntity
 {
     [Key]

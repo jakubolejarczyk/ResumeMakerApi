@@ -12,8 +12,8 @@ using ResumeMakerApi.Source.Contexts;
 namespace ResumeMakerApi.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261206203247_Init")]
-partial class _20261206203247_Init
+[Migration("20261207080137_Init")]
+partial class _20261207080137_Init
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -85,7 +85,7 @@ partial class _20261206203247_Init
 
                 b.HasKey("CompanyId");
 
-                b.ToTable("Companies");
+                b.ToTable("companies", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.EducationEntity", b =>
@@ -128,7 +128,7 @@ partial class _20261206203247_Init
 
                 b.HasKey("EducationId");
 
-                b.ToTable("Educations");
+                b.ToTable("educatiions", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.ExperienceDescriptionEntity", b =>
@@ -157,7 +157,7 @@ partial class _20261206203247_Init
 
                 b.HasKey("ExperienceDescriptionId");
 
-                b.ToTable("ExperienceDescriptions");
+                b.ToTable("experience_descriptions", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.ExperienceEntity", b =>
@@ -196,7 +196,7 @@ partial class _20261206203247_Init
 
                 b.HasKey("ExperienceId");
 
-                b.ToTable("Experiences");
+                b.ToTable("experiences", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.LinkEntity", b =>
@@ -232,7 +232,7 @@ partial class _20261206203247_Init
 
                 b.HasKey("LinkId");
 
-                b.ToTable("Links");
+                b.ToTable("links", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.ResumeEntity", b =>
@@ -269,7 +269,7 @@ partial class _20261206203247_Init
 
                 b.HasKey("ResumeId");
 
-                b.ToTable("Resumes");
+                b.ToTable("resumes", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.SkillCategoryEntity", b =>
@@ -298,7 +298,7 @@ partial class _20261206203247_Init
 
                 b.HasKey("SkillCategoryId");
 
-                b.ToTable("SkillCategories");
+                b.ToTable("skill_categories", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.SkillEntity", b =>
@@ -327,7 +327,7 @@ partial class _20261206203247_Init
 
                 b.HasKey("SkillId");
 
-                b.ToTable("Skills");
+                b.ToTable("skills", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.UserEntity", b =>
@@ -373,7 +373,7 @@ partial class _20261206203247_Init
 
                 b.HasKey("UserId");
 
-                b.ToTable("Users");
+                b.ToTable("users", "rma");
             });
 #pragma warning restore 612, 618
     }
