@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261207080137_Init";
+    public override string LastMigrationId => "20261207161034_init";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -31,61 +31,93 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             {
                 var companyId = b.Property<int>("CompanyId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("company_id")
+                    .HasColumnOrder(0);
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(companyId);
 
                 b.Property<string>("ApplicationStatus")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("application_status")
+                    .HasColumnOrder(8);
 
                 b.Property<DateTime>("AppliedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("applied_at")
+                    .HasColumnOrder(7);
 
                 b.Property<string>("City")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("city")
+                    .HasColumnOrder(3);
 
                 b.Property<string>("Country")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("country")
+                    .HasColumnOrder(4);
 
                 b.Property<DateTime>("CreatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("created_at")
+                    .HasColumnOrder(12);
 
                 b.Property<string>("GDPRClause")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("gdpr_clause")
+                    .HasColumnOrder(9);
 
                 b.Property<string>("JobTitle")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("job_title")
+                    .HasColumnOrder(2);
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("name")
+                    .HasColumnOrder(1);
 
                 b.Property<int>("Order")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("order")
+                    .HasColumnOrder(11);
 
                 b.Property<bool>("ShowGDPRClause")
-                    .HasColumnType("bit");
+                    .HasColumnType("bit")
+                    .HasColumnName("show_gdpr_clause")
+                    .HasColumnOrder(10);
 
                 b.Property<DateTime>("UpdatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("updated_at")
+                    .HasColumnOrder(13);
 
                 b.Property<int>("UserId")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("user_id")
+                    .HasColumnOrder(14);
 
                 b.Property<string>("Website")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("website")
+                    .HasColumnOrder(5);
 
                 b.Property<string>("WorkMode")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("work_mode")
+                    .HasColumnOrder(6);
 
                 b.HasKey("CompanyId");
+
+                b.HasIndex("UserId");
 
                 b.ToTable("companies", "rma");
             });
@@ -94,41 +126,63 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             {
                 var educationId = b.Property<int>("EducationId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("education_id")
+                    .HasColumnOrder(0);
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(educationId);
 
                 b.Property<DateTime>("CreatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("created_at")
+                    .HasColumnOrder(7);
 
                 b.Property<string>("Degree")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("degree")
+                    .HasColumnOrder(3);
 
                 b.Property<DateTime?>("EndDate")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("end_date")
+                    .HasColumnOrder(5);
 
                 b.Property<string>("FieldOfStudy")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("field_of_study")
+                    .HasColumnOrder(2);
 
                 b.Property<string>("InstitutionName")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("institution_name")
+                    .HasColumnOrder(1);
 
                 b.Property<int>("Order")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("order")
+                    .HasColumnOrder(6);
 
                 b.Property<int>("ResumeId")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("resume_id")
+                    .HasColumnOrder(9);
 
                 b.Property<DateTime>("StartDate")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("start_date")
+                    .HasColumnOrder(4);
 
                 b.Property<DateTime>("UpdatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("updated_at")
+                    .HasColumnOrder(8);
 
                 b.HasKey("EducationId");
+
+                b.HasIndex("ResumeId");
 
                 b.ToTable("educatiions", "rma");
             });
@@ -137,27 +191,41 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             {
                 var experienceDescriptionId = b.Property<int>("ExperienceDescriptionId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("experience_description_id")
+                    .HasColumnOrder(0);
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(experienceDescriptionId);
 
                 b.Property<DateTime>("CreatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("created_at")
+                    .HasColumnOrder(3);
 
                 b.Property<string>("Description")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("description")
+                    .HasColumnOrder(1);
 
                 b.Property<int>("ExperienceId")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("experience_id")
+                    .HasColumnOrder(5);
 
                 b.Property<int>("Order")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("order")
+                    .HasColumnOrder(2);
 
                 b.Property<DateTime>("UpdatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("updated_at")
+                    .HasColumnOrder(4);
 
                 b.HasKey("ExperienceDescriptionId");
+
+                b.HasIndex("ExperienceId");
 
                 b.ToTable("experience_descriptions", "rma");
             });
@@ -166,37 +234,57 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             {
                 var experienceId = b.Property<int>("ExperienceId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("experience_id")
+                    .HasColumnOrder(0);
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(experienceId);
 
                 b.Property<string>("CompanyName")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("company_name")
+                    .HasColumnOrder(1);
 
                 b.Property<DateTime>("CreatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("created_at")
+                    .HasColumnOrder(6);
 
                 b.Property<DateTime?>("EndDate")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("end_date")
+                    .HasColumnOrder(4);
 
                 b.Property<string>("JobTitle")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("job_title")
+                    .HasColumnOrder(2);
 
                 b.Property<int>("Order")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("order")
+                    .HasColumnOrder(5);
 
                 b.Property<int>("ResumeId")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("resume_id")
+                    .HasColumnOrder(8);
 
                 b.Property<DateTime>("StartDate")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("start_date")
+                    .HasColumnOrder(3);
 
                 b.Property<DateTime>("UpdatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("updated_at")
+                    .HasColumnOrder(7);
 
                 b.HasKey("ExperienceId");
+
+                b.HasIndex("ResumeId");
 
                 b.ToTable("experiences", "rma");
             });
@@ -205,34 +293,52 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             {
                 var linkId = b.Property<int>("LinkId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("link_id")
+                    .HasColumnOrder(0);
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(linkId);
 
                 b.Property<DateTime>("CreatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("created_at")
+                    .HasColumnOrder(5);
 
                 b.Property<bool>("IsActive")
-                    .HasColumnType("bit");
+                    .HasColumnType("bit")
+                    .HasColumnName("is_active")
+                    .HasColumnOrder(3);
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("name")
+                    .HasColumnOrder(1);
 
                 b.Property<int>("Order")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("order")
+                    .HasColumnOrder(4);
 
                 b.Property<DateTime>("UpdatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("updated_at")
+                    .HasColumnOrder(6);
 
                 b.Property<string>("Url")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("url")
+                    .HasColumnOrder(2);
 
                 b.Property<int>("UserId")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("user_id")
+                    .HasColumnOrder(7);
 
                 b.HasKey("LinkId");
+
+                b.HasIndex("UserId");
 
                 b.ToTable("links", "rma");
             });
@@ -241,35 +347,53 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             {
                 var resumeId = b.Property<int>("ResumeId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("resume_id")
+                    .HasColumnOrder(0);
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(resumeId);
 
                 b.Property<DateTime>("CreatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("created_at")
+                    .HasColumnOrder(5);
 
                 b.Property<string>("JobTitle")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("job_title")
+                    .HasColumnOrder(2);
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("name")
+                    .HasColumnOrder(1);
 
                 b.Property<int>("Order")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("order")
+                    .HasColumnOrder(4);
 
                 b.Property<string>("Summary")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("summary")
+                    .HasColumnOrder(3);
 
                 b.Property<DateTime>("UpdatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("updated_at")
+                    .HasColumnOrder(6);
 
                 b.Property<int>("UserId")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("user_id")
+                    .HasColumnOrder(7);
 
                 b.HasKey("ResumeId");
+
+                b.HasIndex("UserId");
 
                 b.ToTable("resumes", "rma");
             });
@@ -278,27 +402,41 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             {
                 var skillCategoryId = b.Property<int>("SkillCategoryId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("skill_category_id")
+                    .HasColumnOrder(0);
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(skillCategoryId);
 
                 b.Property<DateTime>("CreatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("created_at")
+                    .HasColumnOrder(3);
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("name")
+                    .HasColumnOrder(1);
 
                 b.Property<int>("Order")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("order")
+                    .HasColumnOrder(2);
 
                 b.Property<int>("ResumeId")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("resume_id")
+                    .HasColumnOrder(5);
 
                 b.Property<DateTime>("UpdatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("updated_at")
+                    .HasColumnOrder(4);
 
                 b.HasKey("SkillCategoryId");
+
+                b.HasIndex("ResumeId");
 
                 b.ToTable("skill_categories", "rma");
             });
@@ -307,27 +445,41 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             {
                 var skillId = b.Property<int>("SkillId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("skill_id")
+                    .HasColumnOrder(0);
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(skillId);
 
                 b.Property<DateTime>("CreatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("created_at")
+                    .HasColumnOrder(3);
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("name")
+                    .HasColumnOrder(1);
 
                 b.Property<int>("Order")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("order")
+                    .HasColumnOrder(2);
 
                 b.Property<int>("SkillCategoryId")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("skill_category_id")
+                    .HasColumnOrder(5);
 
                 b.Property<DateTime>("UpdatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("updated_at")
+                    .HasColumnOrder(4);
 
                 b.HasKey("SkillId");
+
+                b.HasIndex("SkillCategoryId");
 
                 b.ToTable("skills", "rma");
             });
@@ -336,46 +488,182 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             {
                 var userId = b.Property<int>("UserId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("user_id")
+                    .HasColumnOrder(0);
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(userId);
 
                 b.Property<string>("City")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("city")
+                    .HasColumnOrder(5);
 
                 b.Property<string>("Country")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("country")
+                    .HasColumnOrder(6);
 
                 b.Property<DateTime>("CreatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("created_at")
+                    .HasColumnOrder(8);
 
                 b.Property<string>("Email")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("email")
+                    .HasColumnOrder(3);
 
                 b.Property<string>("FirstName")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("first_name")
+                    .HasColumnOrder(1);
 
                 b.Property<string>("LastName")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("last_name")
+                    .HasColumnOrder(2);
 
                 b.Property<int>("Order")
-                    .HasColumnType("int");
+                    .HasColumnType("int")
+                    .HasColumnName("order")
+                    .HasColumnOrder(7);
 
                 b.Property<string>("PhoneNumber")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("phone_number")
+                    .HasColumnOrder(4);
 
                 b.Property<DateTime>("UpdatedAt")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("datetime2")
+                    .HasColumnName("updated_at")
+                    .HasColumnOrder(9);
 
                 b.HasKey("UserId");
 
                 b.ToTable("users", "rma");
+            });
+
+        modelBuilder.Entity("ResumeMakerApi.Source.Entities.CompanyEntity", b =>
+            {
+                b.HasOne("ResumeMakerApi.Source.Entities.UserEntity", "User")
+                    .WithMany("Companies")
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("ResumeMakerApi.Source.Entities.EducationEntity", b =>
+            {
+                b.HasOne("ResumeMakerApi.Source.Entities.ResumeEntity", "Resume")
+                    .WithMany("Educations")
+                    .HasForeignKey("ResumeId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Resume");
+            });
+
+        modelBuilder.Entity("ResumeMakerApi.Source.Entities.ExperienceDescriptionEntity", b =>
+            {
+                b.HasOne("ResumeMakerApi.Source.Entities.ExperienceEntity", "Experience")
+                    .WithMany("ExperienceDescriptions")
+                    .HasForeignKey("ExperienceId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Experience");
+            });
+
+        modelBuilder.Entity("ResumeMakerApi.Source.Entities.ExperienceEntity", b =>
+            {
+                b.HasOne("ResumeMakerApi.Source.Entities.ResumeEntity", "Resume")
+                    .WithMany("Experiences")
+                    .HasForeignKey("ResumeId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Resume");
+            });
+
+        modelBuilder.Entity("ResumeMakerApi.Source.Entities.LinkEntity", b =>
+            {
+                b.HasOne("ResumeMakerApi.Source.Entities.UserEntity", "User")
+                    .WithMany("Links")
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("ResumeMakerApi.Source.Entities.ResumeEntity", b =>
+            {
+                b.HasOne("ResumeMakerApi.Source.Entities.UserEntity", "User")
+                    .WithMany("Resumes")
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("ResumeMakerApi.Source.Entities.SkillCategoryEntity", b =>
+            {
+                b.HasOne("ResumeMakerApi.Source.Entities.ResumeEntity", "Resume")
+                    .WithMany("SkillCategories")
+                    .HasForeignKey("ResumeId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Resume");
+            });
+
+        modelBuilder.Entity("ResumeMakerApi.Source.Entities.SkillEntity", b =>
+            {
+                b.HasOne("ResumeMakerApi.Source.Entities.SkillCategoryEntity", "SkillCategory")
+                    .WithMany("Skills")
+                    .HasForeignKey("SkillCategoryId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("SkillCategory");
+            });
+
+        modelBuilder.Entity("ResumeMakerApi.Source.Entities.ExperienceEntity", b =>
+            {
+                b.Navigation("ExperienceDescriptions");
+            });
+
+        modelBuilder.Entity("ResumeMakerApi.Source.Entities.ResumeEntity", b =>
+            {
+                b.Navigation("Educations");
+
+                b.Navigation("Experiences");
+
+                b.Navigation("SkillCategories");
+            });
+
+        modelBuilder.Entity("ResumeMakerApi.Source.Entities.SkillCategoryEntity", b =>
+            {
+                b.Navigation("Skills");
+            });
+
+        modelBuilder.Entity("ResumeMakerApi.Source.Entities.UserEntity", b =>
+            {
+                b.Navigation("Companies");
+
+                b.Navigation("Links");
+
+                b.Navigation("Resumes");
             });
 #pragma warning restore 612, 618
     }

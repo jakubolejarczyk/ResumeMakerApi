@@ -7,27 +7,43 @@ namespace ResumeMakerApi.Source.Entities;
 public class ResumeEntity
 {
     [Key]
+    [Column("resume_id", Order = 0)]
+    [Required]
     public int ResumeId { get; set; }
 
+    [Column("name", Order = 1)]
+    [Required]
     public string Name { get; set; } = string.Empty;
 
+    [Column("job_title", Order = 2)]
+    [Required]
     public string JobTitle { get; set; } = string.Empty;
 
+    [Column("summary", Order = 3)]
+    [Required]
     public string Summary { get; set; } = string.Empty;
 
+    [Column("order", Order = 4)]
+    [Required]
     public int Order { get; set; }
 
+    [Column("created_at", Order = 5)]
+    [Required]
     public DateTime CreatedAt { get; set; }
 
+    [Column("updated_at", Order = 6)]
+    [Required]
     public DateTime UpdatedAt { get; set; }
 
+    [Column("user_id", Order = 7)]
+    [Required]
     public int UserId { get; set; }
 
-    public UserEntity User = null!;
+    public UserEntity User { get; set; } = null!;
 
-    public ICollection<SkillCategoryEntity> SkillCategories = [];
+    public ICollection<SkillCategoryEntity> SkillCategories { get; set; } = [];
 
-    public ICollection<EducationEntity> Educations = [];
+    public ICollection<EducationEntity> Educations { get; set; } = [];
 
-    public ICollection<ExperienceEntity> Experiences = [];
+    public ICollection<ExperienceEntity> Experiences { get; set; } = [];
 }
