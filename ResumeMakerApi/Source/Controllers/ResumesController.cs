@@ -1,14 +1,17 @@
 using Microsoft.AspNetCore.Mvc;
+using ResumeMakerApi.Source.Services;
 
 namespace ResumeMakerApi.Source.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class ResumesController : ControllerBase
+public class ResumesController(ResumesService service) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<string>> Get()
+    public async Task<ActionResult<string>> ReadAll()
     {
-        return await Task.FromResult(Ok("Resumes"));
+        var data = service.ReadAll();
+        var response = Ok(data);
+        return await Task.FromResult(response);
     }
 }
