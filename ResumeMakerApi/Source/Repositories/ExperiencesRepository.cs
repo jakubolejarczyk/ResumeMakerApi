@@ -1,15 +1,21 @@
-﻿namespace ResumeMakerApi.Source.Repositories;
+﻿using Microsoft.EntityFrameworkCore;
+using ResumeMakerApi.Source.Contexts;
+using ResumeMakerApi.Source.Entities;
 
-public class ExperiencesRepository
+namespace ResumeMakerApi.Source.Repositories;
+
+public class ExperiencesRepository(AppDbContext context)
 {
     public void Create()
     {
         throw new NotImplementedException();
     }
 
-    public void ReadAll()
+    public async Task<List<ExperienceEntity>> ReadAll()
     {
-        throw new NotImplementedException();
+        return await context.Experiences
+            .AsNoTracking()
+            .ToListAsync();
     }
 
     public void ReadById()

@@ -1,15 +1,21 @@
-﻿namespace ResumeMakerApi.Source.Repositories;
+﻿using Microsoft.EntityFrameworkCore;
+using ResumeMakerApi.Source.Contexts;
+using ResumeMakerApi.Source.Entities;
 
-public class SkillCategoriesService
+namespace ResumeMakerApi.Source.Repositories;
+
+public class SkillCategoriesService(AppDbContext context)
 {
     public void Create()
     {
         throw new NotImplementedException();
     }
 
-    public void ReadAll()
+    public async Task<List<SkillCategoryEntity>> ReadAll()
     {
-        throw new NotImplementedException();
+        return await context.SkillCategories
+            .AsNoTracking()
+            .ToListAsync();
     }
 
     public void ReadById()

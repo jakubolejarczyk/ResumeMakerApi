@@ -1,6 +1,6 @@
 ﻿using ResumeMakerApi.Source.Contexts;
 using ResumeMakerApi.Source.Controllers;
-using ResumeMakerApi.Source.Services;
+using ResumeMakerApi.Source.Repositories;
 
 namespace ResumeMakerApi.Source;
 
@@ -16,6 +16,5 @@ public static class InitSource
     public static void Build(WebApplication app)
     {
         InitControllers.Build(app);
-        InitRepositories.Build(app);
     }
 }
