@@ -11,11 +11,9 @@ public class UsersRepository(AppDbContext context)
         throw new NotImplementedException();
     }
 
-    public async Task<List<UserEntity>> ReadAll()
+    public List<UserEntity> ReadAll()
     {
-        return await context.Users
-            .AsNoTracking()
-            .ToListAsync();
+        return context.Users.AsNoTracking().ToList();
     }
 
     public void ReadById()

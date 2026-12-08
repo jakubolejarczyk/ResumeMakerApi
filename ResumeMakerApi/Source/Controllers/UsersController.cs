@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using ResumeMakerApi.Source.Entities;
 using ResumeMakerApi.Source.Services;
 
 namespace ResumeMakerApi.Source.Controllers;
@@ -8,10 +9,8 @@ namespace ResumeMakerApi.Source.Controllers;
 public class UsersController(UsersService service) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<string>> ReadAll()
+    public async Task<ActionResult<List<UserEntity>>> ReadAll()
     {
-        var data = service.ReadAll();
-        var response = Ok(data);
-        return await Task.FromResult(response);
+        return Ok(service.ReadAll());
     }
 }

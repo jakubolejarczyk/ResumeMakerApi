@@ -1,9 +1,12 @@
-﻿namespace ResumeMakerApi.Source.Services;
+﻿using ResumeMakerApi.Source.Entities;
+using ResumeMakerApi.Source.Repositories;
 
-public class UsersService
+namespace ResumeMakerApi.Source.Services;
+
+public class UsersService(UsersRepository repository)
 {
-    public async Task<string> ReadAll()
+    public List<UserEntity> ReadAll()
     {
-        return await Task.FromResult("UsersService");
+        return repository.ReadAll();
     }
 }
