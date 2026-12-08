@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace ResumeMakerApi.Migrations;
 
 /// <inheritdoc />
-public partial class _20261207163624_init : Migration
+public partial class _20261208094021_init : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -27,6 +27,7 @@ public partial class _20261207163624_init : Migration
                 phone_number = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 city = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 country = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                is_selected = table.Column<bool>(type: "bit", nullable: false),
                 order = table.Column<int>(type: "int", nullable: false),
                 created_at = table.Column<DateTime>(type: "datetime2", nullable: false),
                 updated_at = table.Column<DateTime>(type: "datetime2", nullable: false)
@@ -53,6 +54,7 @@ public partial class _20261207163624_init : Migration
                 application_status = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 gdpr_clause = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 show_gdpr_clause = table.Column<bool>(type: "bit", nullable: false),
+                is_selected = table.Column<bool>(type: "bit", nullable: false),
                 order = table.Column<int>(type: "int", nullable: false),
                 created_at = table.Column<DateTime>(type: "datetime2", nullable: false),
                 updated_at = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -107,6 +109,7 @@ public partial class _20261207163624_init : Migration
                 name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 job_title = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 summary = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                is_selected = table.Column<bool>(type: "bit", nullable: false),
                 order = table.Column<int>(type: "int", nullable: false),
                 created_at = table.Column<DateTime>(type: "datetime2", nullable: false),
                 updated_at = table.Column<DateTime>(type: "datetime2", nullable: false),

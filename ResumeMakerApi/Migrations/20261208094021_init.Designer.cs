@@ -12,8 +12,8 @@ using ResumeMakerApi.Source.Contexts;
 namespace ResumeMakerApi.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261207163624_init")]
-partial class _20261207163624_init
+[Migration("20261208094021_init")]
+partial class _20261208094021_init
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -61,13 +61,18 @@ partial class _20261207163624_init
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2")
                     .HasColumnName("created_at")
-                    .HasColumnOrder(12);
+                    .HasColumnOrder(13);
 
                 b.Property<string>("GDPRClause")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
                     .HasColumnName("gdpr_clause")
                     .HasColumnOrder(9);
+
+                b.Property<bool>("IsSelected")
+                    .HasColumnType("bit")
+                    .HasColumnName("is_selected")
+                    .HasColumnOrder(11);
 
                 b.Property<string>("JobTitle")
                     .IsRequired()
@@ -84,7 +89,7 @@ partial class _20261207163624_init
                 b.Property<int>("Order")
                     .HasColumnType("int")
                     .HasColumnName("order")
-                    .HasColumnOrder(11);
+                    .HasColumnOrder(12);
 
                 b.Property<bool>("ShowGDPRClause")
                     .HasColumnType("bit")
@@ -94,12 +99,12 @@ partial class _20261207163624_init
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2")
                     .HasColumnName("updated_at")
-                    .HasColumnOrder(13);
+                    .HasColumnOrder(14);
 
                 b.Property<int>("UserId")
                     .HasColumnType("int")
                     .HasColumnName("user_id")
-                    .HasColumnOrder(14);
+                    .HasColumnOrder(15);
 
                 b.Property<string>("Website")
                     .IsRequired()
@@ -354,7 +359,12 @@ partial class _20261207163624_init
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2")
                     .HasColumnName("created_at")
-                    .HasColumnOrder(5);
+                    .HasColumnOrder(6);
+
+                b.Property<bool>("IsSelected")
+                    .HasColumnType("bit")
+                    .HasColumnName("is_selected")
+                    .HasColumnOrder(4);
 
                 b.Property<string>("JobTitle")
                     .IsRequired()
@@ -371,7 +381,7 @@ partial class _20261207163624_init
                 b.Property<int>("Order")
                     .HasColumnType("int")
                     .HasColumnName("order")
-                    .HasColumnOrder(4);
+                    .HasColumnOrder(5);
 
                 b.Property<string>("Summary")
                     .IsRequired()
@@ -382,12 +392,12 @@ partial class _20261207163624_init
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2")
                     .HasColumnName("updated_at")
-                    .HasColumnOrder(6);
+                    .HasColumnOrder(7);
 
                 b.Property<int>("UserId")
                     .HasColumnType("int")
                     .HasColumnName("user_id")
-                    .HasColumnOrder(7);
+                    .HasColumnOrder(8);
 
                 b.HasKey("ResumeId");
 
@@ -507,7 +517,7 @@ partial class _20261207163624_init
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2")
                     .HasColumnName("created_at")
-                    .HasColumnOrder(8);
+                    .HasColumnOrder(9);
 
                 b.Property<string>("Email")
                     .IsRequired()
@@ -521,6 +531,11 @@ partial class _20261207163624_init
                     .HasColumnName("first_name")
                     .HasColumnOrder(1);
 
+                b.Property<bool>("IsSelected")
+                    .HasColumnType("bit")
+                    .HasColumnName("is_selected")
+                    .HasColumnOrder(7);
+
                 b.Property<string>("LastName")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
@@ -530,7 +545,7 @@ partial class _20261207163624_init
                 b.Property<int>("Order")
                     .HasColumnType("int")
                     .HasColumnName("order")
-                    .HasColumnOrder(7);
+                    .HasColumnOrder(8);
 
                 b.Property<string>("PhoneNumber")
                     .IsRequired()
@@ -541,7 +556,7 @@ partial class _20261207163624_init
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2")
                     .HasColumnName("updated_at")
-                    .HasColumnOrder(9);
+                    .HasColumnOrder(10);
 
                 b.HasKey("UserId");
 

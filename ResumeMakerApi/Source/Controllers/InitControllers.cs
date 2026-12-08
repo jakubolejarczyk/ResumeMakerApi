@@ -4,11 +4,11 @@ public static class InitControllers
 {
     public static void Init(WebApplicationBuilder builder)
     {
-        builder.Services.AddControllers();
+        //builder.Services.AddControllers();
     }
 
     public static void Build(WebApplication app)
     {
-        app.MapControllers();
+        //app.MapControllers();
     }
 }

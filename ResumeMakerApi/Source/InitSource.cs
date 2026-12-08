@@ -10,12 +10,12 @@ public static class InitSource
     {
         InitContexts.Init(builder);
         InitControllers.Init(builder);
-        InitServices.Init(builder);
+        InitRepositories.Init(builder);
     }
 
     public static void Build(WebApplication app)
     {
         InitControllers.Build(app);
-        InitServices.Build(app);
+        InitRepositories.Build(app);
     }
 }

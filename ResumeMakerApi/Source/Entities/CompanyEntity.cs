@@ -51,19 +51,23 @@ public class CompanyEntity
     [Required]
     public bool ShowGDPRClause { get; set; }
 
-    [Column("order", Order = 11)]
+    [Column("is_selected", Order = 11)]
+    [Required]
+    public bool IsSelected { get; set; }
+
+    [Column("order", Order = 12)]
     [Required]
     public int Order { get; set; }
 
-    [Column("created_at", Order = 12)]
+    [Column("created_at", Order = 13)]
     [Required]
     public DateTime CreatedAt { get; set; }
 
-    [Column("updated_at", Order = 13)]
+    [Column("updated_at", Order = 14)]
     [Required]
     public DateTime UpdatedAt { get; set; }
 
-    [Column("user_id", Order = 14)]
+    [Column("user_id", Order = 15)]
     [Required]
     [ForeignKey(nameof(UserEntity))]
     public int UserId { get; set; }

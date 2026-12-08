@@ -35,15 +35,19 @@ public class UserEntity
     [Required]
     public string Country { get; set; } = string.Empty;
 
-    [Column("order", Order = 7)]
+    [Column("is_selected", Order = 7)]
+    [Required]
+    public bool IsSelected { get; set; }
+
+    [Column("order", Order = 8)]
     [Required]
     public int Order { get; set; }
 
-    [Column("created_at", Order = 8)]
+    [Column("created_at", Order = 9)]
     [Required]
     public DateTime CreatedAt { get; set; }
 
-    [Column("updated_at", Order = 9)]
+    [Column("updated_at", Order = 10)]
     [Required]
     public DateTime UpdatedAt { get; set; }
 

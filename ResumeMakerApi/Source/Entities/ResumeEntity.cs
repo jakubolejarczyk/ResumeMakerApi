@@ -23,19 +23,23 @@ public class ResumeEntity
     [Required]
     public string Summary { get; set; } = string.Empty;
 
-    [Column("order", Order = 4)]
+    [Column("is_selected", Order = 4)]
+    [Required]
+    public bool IsSelected { get; set; }
+
+    [Column("order", Order = 5)]
     [Required]
     public int Order { get; set; }
 
-    [Column("created_at", Order = 5)]
+    [Column("created_at", Order = 6)]
     [Required]
     public DateTime CreatedAt { get; set; }
 
-    [Column("updated_at", Order = 6)]
+    [Column("updated_at", Order = 7)]
     [Required]
     public DateTime UpdatedAt { get; set; }
 
-    [Column("user_id", Order = 7)]
+    [Column("user_id", Order = 8)]
     [Required]
     [ForeignKey(nameof(UserEntity))]
     public int UserId { get; set; }
