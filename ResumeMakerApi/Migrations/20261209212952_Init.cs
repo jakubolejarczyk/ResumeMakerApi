@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace ResumeMakerApi.Migrations;
 
 /// <inheritdoc />
-public partial class _20261209121129_Init : Migration
+public partial class _20261209212952_Init : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -23,12 +23,12 @@ public partial class _20261209121129_Init : Migration
                     .Annotation("SqlServer:Identity", "1, 1"),
                 first_name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 last_name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                email = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                email = table.Column<string>(type: "nvarchar(450)", nullable: false),
                 phone_number = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 city = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 country = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 is_selected = table.Column<bool>(type: "bit", nullable: false),
-                order = table.Column<int>(type: "int", nullable: false),
+                position = table.Column<int>(type: "int", nullable: false),
                 created_at = table.Column<DateTime>(type: "datetime2", nullable: false),
                 updated_at = table.Column<DateTime>(type: "datetime2", nullable: false)
             },
@@ -306,6 +306,13 @@ public partial class _20261209121129_Init : Migration
             schema: "rma",
             table: "skills",
             column: "skill_category_id");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_users_email",
+            schema: "rma",
+            table: "users",
+            column: "email",
+            unique: true);
     }
 
     /// <inheritdoc />

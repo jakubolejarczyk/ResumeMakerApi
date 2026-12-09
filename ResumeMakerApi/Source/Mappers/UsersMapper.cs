@@ -31,7 +31,7 @@ public class UsersMapper
             City = entity.City,
             Country = entity.Country,
             IsSelected = entity.IsSelected,
-            Order = entity.Order
+            Position = entity.Position
         };
     }
 }

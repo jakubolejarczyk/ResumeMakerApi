@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261209121129_Init";
+    public override string LastMigrationId => "20261209212952_Init";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -499,68 +499,60 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 var userId = b.Property<int>("UserId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int")
-                    .HasColumnName("user_id")
-                    .HasColumnOrder(0);
+                    .HasColumnName("user_id");
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(userId);
 
                 b.Property<string>("City")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("city")
-                    .HasColumnOrder(5);
+                    .HasColumnName("city");
 
                 b.Property<string>("Country")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("country")
-                    .HasColumnOrder(6);
+                    .HasColumnName("country");
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("created_at")
-                    .HasColumnOrder(9);
+                    .HasColumnName("created_at");
 
                 b.Property<string>("Email")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)")
-                    .HasColumnName("email")
-                    .HasColumnOrder(3);
+                    .HasColumnType("nvarchar(450)")
+                    .HasColumnName("email");
 
                 b.Property<string>("FirstName")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("first_name")
-                    .HasColumnOrder(1);
+                    .HasColumnName("first_name");
 
                 b.Property<bool>("IsSelected")
                     .HasColumnType("bit")
-                    .HasColumnName("is_selected")
-                    .HasColumnOrder(7);
+                    .HasColumnName("is_selected");
 
                 b.Property<string>("LastName")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("last_name")
-                    .HasColumnOrder(2);
-
-                b.Property<int>("Order")
-                    .HasColumnType("int")
-                    .HasColumnName("order")
-                    .HasColumnOrder(8);
+                    .HasColumnName("last_name");
 
                 b.Property<string>("PhoneNumber")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("phone_number")
-                    .HasColumnOrder(4);
+                    .HasColumnName("phone_number");
+
+                b.Property<int>("Position")
+                    .HasColumnType("int")
+                    .HasColumnName("position");
 
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("updated_at")
-                    .HasColumnOrder(10);
+                    .HasColumnName("updated_at");
 
                 b.HasKey("UserId");
+
+                b.HasIndex("Email")
+                    .IsUnique();
 
                 b.ToTable("users", "rma");
             });

@@ -33,15 +33,15 @@ public class UsersController(UsersService service) : ControllerBase
     [HttpGet]
     public async Task<ActionResult<List<UserResponseDto>>> ReadAll()
     {
-        var users = await service.ReadAll();
-        return Ok(users);
+        var responseDto = await service.ReadAll();
+        return Ok(responseDto);
     }
 
     [HttpGet("{userId}")]
     public async Task<ActionResult<UserResponseDto?>> ReadById(int userId)
     {
         var responseDto = await service.ReadById(userId);
-        return responseDto is not null ? Ok(responseDto) : NotFound();
+        return responseDto is null ? NotFound() : Ok(responseDto);
     }
 
     [HttpPut("{userId}")]

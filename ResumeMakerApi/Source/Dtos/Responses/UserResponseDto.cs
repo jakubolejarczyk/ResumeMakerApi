@@ -18,5 +18,5 @@ public class UserResponseDto
 
     public bool IsSelected { get; set; }
 
-    public int Order { get; set; }
+    public int Position { get; set; }
 }

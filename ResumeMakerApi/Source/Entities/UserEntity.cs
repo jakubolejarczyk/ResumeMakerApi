@@ -1,59 +1,61 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ResumeMakerApi.Source.Entities;
 
 [Table("users", Schema = "rma")]
+[Index(nameof(Email), IsUnique = true)]
 public class UserEntity
 {
     [Key]
-    [Column("user_id", Order = 0)]
     [Required]
+    [Column("user_id")]
     public int UserId { get; set; }
 
-    [Column("first_name", Order = 1)]
     [Required]
+    [Column("first_name")]
     public string FirstName { get; set; } = string.Empty;
 
-    [Column("last_name", Order = 2)]
     [Required]
+    [Column("last_name")]
     public string LastName { get; set; } = string.Empty;
 
-    [Column("email", Order = 3)]
     [Required]
+    [Column("email")]
     public string Email { get; set; } = string.Empty;
 
-    [Column("phone_number", Order = 4)]
     [Required]
+    [Column("phone_number")]
     public string PhoneNumber { get; set; } = string.Empty;
 
-    [Column("city", Order = 5)]
     [Required]
+    [Column("city")]
     public string City { get; set; } = string.Empty;
 
-    [Column("country", Order = 6)]
     [Required]
+    [Column("country")]
     public string Country { get; set; } = string.Empty;
 
-    [Column("is_selected", Order = 7)]
     [Required]
+    [Column("is_selected")]
     public bool IsSelected { get; set; }
 
-    [Column("order", Order = 8)]
     [Required]
-    public int Order { get; set; }
+    [Column("position")]
+    public int Position { get; set; }
 
-    [Column("created_at", Order = 9)]
     [Required]
+    [Column("created_at")]
     public DateTime CreatedAt { get; set; }
 
-    [Column("updated_at", Order = 10)]
     [Required]
+    [Column("updated_at")]
     public DateTime UpdatedAt { get; set; }
-
-    public ICollection<ResumeEntity> Resumes { get; set; } = [];
 
     public ICollection<LinkEntity> Links { get; set; } = [];
 
     public ICollection<CompanyEntity> Companies { get; set; } = [];
+
+    public ICollection<ResumeEntity> Resumes { get; set; } = [];
 }
