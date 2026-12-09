@@ -31,12 +31,23 @@ public class UsersService(UsersRepository repository, UsersMapper mapper)
 
     public async Task<PayloadResponseDto<List<UserResponseDto>>> ReadAll()
     {
-        throw new NotImplementedException();
+        var entities = await repository.ReadAll();
+        var payload = entities.Select(mapper.MapEntityToResponseDto).ToList();
+        return new PayloadResponseDto<List<UserResponseDto>>()
+        {
+            StatusCode = HttpStatusCode.OK,
+            Payload = payload
+        };
     }
 
     public async Task<PayloadResponseDto<UserResponseDto>> ReadById(int userId)
     {
-        throw new NotImplementedException();
+        var entity = await repository.ReadById(userId);
+        return new PayloadResponseDto<UserResponseDto>()
+        {
+            StatusCode = HttpStatusCode.OK,
+            Payload = mapper.MapEntityToResponseDto(entity)
+        };
     }
 
     public async Task<ActionResponseDto> Update(int userId, UserRequestDto requestDto)
@@ -46,7 +57,18 @@ public class UsersService(UsersRepository repository, UsersMapper mapper)
 
     public async Task<ActionResponseDto> Delete(int userId)
     {
-        throw new NotImplementedException();
+        var isDeleted = await repository.Delete(userId);
+        if (isDeleted)
+        {
+            return new ActionResponseDto()
+            {
+                StatusCode = HttpStatusCode.OK
+            };
+        }
+        return new ActionResponseDto()
+        {
+            StatusCode = HttpStatusCode.BadRequest
+        };
     }
 
     public async Task<ActionResponseDto> MoveUp(int userId)

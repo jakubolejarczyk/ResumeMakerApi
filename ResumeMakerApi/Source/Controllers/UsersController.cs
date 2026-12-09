@@ -32,13 +32,23 @@ public class UsersController(UsersService service) : ControllerBase
     [HttpGet]
     public async Task<ActionResult<PayloadResponseDto<List<UserResponseDto>>>> ReadAll()
     {
-        throw new NotImplementedException();
+        var responseDto = await service.ReadAll();
+        if (responseDto.StatusCode == HttpStatusCode.OK)
+        {
+            return Ok(responseDto.Payload);
+        }
+        return NotFound();
     }
 
     [HttpGet("{userId}")]
     public async Task<ActionResult<PayloadResponseDto<UserResponseDto>>> ReadById(int userId)
     {
-        throw new NotImplementedException();
+        var responseDto = await service.ReadById(userId);
+        if (responseDto.StatusCode == HttpStatusCode.OK)
+        {
+            return Ok(responseDto.Payload);
+        }
+        return NotFound();
     }
 
     [HttpPut("{userId}")]
@@ -50,7 +60,12 @@ public class UsersController(UsersService service) : ControllerBase
     [HttpDelete("{userId}")]
     public async Task<ActionResult<ActionResponseDto>> Delete(int userId)
     {
-        throw new NotImplementedException();
+        var responseDto = await service.Delete(userId);
+        if (responseDto.StatusCode == HttpStatusCode.OK)
+        {
+            return Ok();
+        }
+        return NotFound();
     }
 
     [HttpPost("{userId}/move-up")]

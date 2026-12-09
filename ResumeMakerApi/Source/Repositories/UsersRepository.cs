@@ -1,4 +1,5 @@
-﻿using ResumeMakerApi.Source.Contexts;
+﻿using Microsoft.EntityFrameworkCore;
+using ResumeMakerApi.Source.Contexts;
 using ResumeMakerApi.Source.Entities;
 
 namespace ResumeMakerApi.Source.Repositories;
@@ -20,14 +21,17 @@ public class UsersRepository(AppDbContext context)
         return true;
     }
 
-    public List<UserEntity> ReadAll()
+    public async Task<List<UserEntity>> ReadAll()
     {
-        throw new NotImplementedException();
+        return await context.Users
+            .OrderBy(user => user.Order)
+            .AsNoTracking()
+            .ToListAsync();
     }
 
-    public void ReadById()
+    public async Task<UserEntity> ReadById(int userId)
     {
-        throw new NotImplementedException();
+        return await context.Users.FirstOrDefaultAsync(user => user.UserId == userId);
     }
 
     public void Update()
@@ -35,8 +39,15 @@ public class UsersRepository(AppDbContext context)
         throw new NotImplementedException();
     }
 
-    public void Delete()
+    public async Task<bool> Delete(int userId)
     {
-        throw new NotImplementedException();
+        var userToDelete = context.Users.FirstOrDefault(user => user.UserId == userId);
+        if (userToDelete is null)
+        {
+            return false;
+        }
+        context.Users.Remove(userToDelete);
+        await context.SaveChangesAsync();
+        return true;
     }
 }

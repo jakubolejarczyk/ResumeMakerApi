@@ -1,6 +1,31 @@
 @ResumeMakerApi_HostAddress = http://localhost:5145
 
-GET {{ResumeMakerApi_HostAddress}}/weatherforecast/
+POST {{ResumeMakerApi_HostAddress}}/api/users/
 Accept: application/json
+Content-Type: application/json
+
+{
+  "FirstName": "Jakub",
+  "LastName": "Olejarczyk",
+  "Email": "jakub.olejarczyk@outlook.com",
+  "PhoneNumber": "+48 501 007 197",
+  "City": "Kielce",
+  "Country": "Polska"
+}
+
+###
+
+GET {{ResumeMakerApi_HostAddress}}/api/users/
+Content-Type: application/json
+
+###
+
+GET {{ResumeMakerApi_HostAddress}}/api/users/5
+Content-Type: application/json
+
+###
+
+DELETE {{ResumeMakerApi_HostAddress}}/api/users/3
+Content-Type: application/json
 
 ###
