@@ -1,5 +1,6 @@
 ﻿using ResumeMakerApi.Source.Contexts;
 using ResumeMakerApi.Source.Controllers;
+using ResumeMakerApi.Source.Mappers;
 using ResumeMakerApi.Source.Repositories;
 using ResumeMakerApi.Source.Services;
 
@@ -11,6 +12,7 @@ public static class InitSource
     {
         InitContexts.Init(builder);
         InitControllers.Init(builder);
+        InitMappers.Init(builder);
         InitRepositories.Init(builder);
         InitServices.Init(builder);
     }

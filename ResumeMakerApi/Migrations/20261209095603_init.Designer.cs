@@ -12,8 +12,8 @@ using ResumeMakerApi.Source.Contexts;
 namespace ResumeMakerApi.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261208094021_init")]
-partial class _20261208094021_init
+[Migration("20261209095603_init")]
+partial class _20261209095603_init
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)

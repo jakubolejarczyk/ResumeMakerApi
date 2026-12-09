@@ -2,5 +2,5 @@
 
 public class PayloadResponseDto<TPayload> : ActionResponseDto
 {
-    public required TPayload Payload { get; set; }
+    public TPayload? Payload { get; set; }
 }

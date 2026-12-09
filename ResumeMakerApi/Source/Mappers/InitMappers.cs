@@ -1,0 +1,9 @@
+﻿namespace ResumeMakerApi.Source.Mappers;
+
+public static class InitMappers
+{
+    public static void Init(WebApplicationBuilder builder)
+    {
+        builder.Services.AddScoped<UsersMapper>();
+    }
+}

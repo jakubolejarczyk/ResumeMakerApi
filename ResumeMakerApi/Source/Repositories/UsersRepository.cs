@@ -1,19 +1,28 @@
-﻿using Microsoft.EntityFrameworkCore;
-using ResumeMakerApi.Source.Contexts;
+﻿using ResumeMakerApi.Source.Contexts;
 using ResumeMakerApi.Source.Entities;
 
 namespace ResumeMakerApi.Source.Repositories;
 
 public class UsersRepository(AppDbContext context)
 {
-    public void Create()
+    public async Task<bool> Create(UserEntity entity)
     {
-        throw new NotImplementedException();
+        entity.IsSelected = false;
+        var lastUser = context.Users
+            .OrderBy(user => user.Order)
+            .LastOrDefault();
+        entity.Order = lastUser is null ? 0 : lastUser.Order + 1;
+        var now = DateTime.Now;
+        entity.CreatedAt = now;
+        entity.UpdatedAt = now;
+        context.Users.Add(entity);
+        await context.SaveChangesAsync();
+        return true;
     }
 
     public List<UserEntity> ReadAll()
     {
-        return context.Users.AsNoTracking().ToList();
+        throw new NotImplementedException();
     }
 
     public void ReadById()
