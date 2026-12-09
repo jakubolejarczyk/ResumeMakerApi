@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 using ResumeMakerApi.Source.Dtos.Requests;
 using ResumeMakerApi.Source.Dtos.Responses;
 using ResumeMakerApi.Source.Services;
-using System.Net;
 
 namespace ResumeMakerApi.Source.Controllers;
 
@@ -11,72 +10,65 @@ namespace ResumeMakerApi.Source.Controllers;
 public class UsersController(UsersService service) : ControllerBase
 {
     [HttpPost("{userId}/select")]
-    public async Task<ActionResult<ActionResponseDto>> Select(int userId)
+    public async Task<IActionResult> Select(int userId)
     {
-        throw new NotImplementedException();
+        var isSelected = await service.Select(userId);
+        return isSelected ? Ok() : NotFound();
     }
 
     [HttpPost("{userId}/deselect")]
-    public async Task<ActionResult<ActionResponseDto>> Deselect(int userId)
+    public async Task<IActionResult> Deselect(int userId)
     {
-        throw new NotImplementedException();
+        var isDeselected = await service.Deselect(userId);
+        return isDeselected ? Ok() : NotFound();
     }
 
     [HttpPost]
-    public async Task<ActionResult<ActionResponseDto>> Create([FromBody] UserRequestDto requestDto)
+    public async Task<IActionResult> Create([FromBody] UserRequestDto requestDto)
     {
-        var responseDto = await service.Create(requestDto);
-        return responseDto.StatusCode == HttpStatusCode.Created ? Created() : BadRequest();
+        var isCreated = await service.Create(requestDto);
+        return isCreated ? Created() : BadRequest();
     }
 
     [HttpGet]
-    public async Task<ActionResult<PayloadResponseDto<List<UserResponseDto>>>> ReadAll()
+    public async Task<ActionResult<List<UserResponseDto>>> ReadAll()
     {
-        var responseDto = await service.ReadAll();
-        if (responseDto.StatusCode == HttpStatusCode.OK)
-        {
-            return Ok(responseDto.Payload);
-        }
-        return NotFound();
+        var users = await service.ReadAll();
+        return Ok(users);
     }
 
     [HttpGet("{userId}")]
-    public async Task<ActionResult<PayloadResponseDto<UserResponseDto>>> ReadById(int userId)
+    public async Task<ActionResult<UserResponseDto?>> ReadById(int userId)
     {
         var responseDto = await service.ReadById(userId);
-        if (responseDto.StatusCode == HttpStatusCode.OK)
-        {
-            return Ok(responseDto.Payload);
-        }
-        return NotFound();
+        return responseDto is not null ? Ok(responseDto) : NotFound();
     }
 
     [HttpPut("{userId}")]
-    public async Task<ActionResult<ActionResponseDto>> Update(int userId, [FromBody] UserRequestDto requestDto)
+    public async Task<IActionResult> Update(int userId, [FromBody] UserRequestDto requestDto)
     {
-        throw new NotImplementedException();
+        var isUpdated = await service.Update(userId, requestDto);
+        return isUpdated ? Ok() : BadRequest();
     }
 
     [HttpDelete("{userId}")]
-    public async Task<ActionResult<ActionResponseDto>> Delete(int userId)
+    public async Task<IActionResult> Delete(int userId)
     {
-        var responseDto = await service.Delete(userId);
-        if (responseDto.StatusCode == HttpStatusCode.OK)
-        {
-            return Ok();
-        }
-        return NotFound();
+        var isDeleted = await service.Delete(userId);
+        return isDeleted ? Ok() : NotFound();
     }
 
     [HttpPost("{userId}/move-up")]
-    public async Task<ActionResult<ActionResponseDto>> MoveUp(int userId)
+    public async Task<IActionResult> MoveUp(int userId)
     {
-        throw new NotImplementedException();
+        var isMovedUp = await service.MoveUp(userId);
+        return isMovedUp ? Ok() : NotFound();
     }
 
     [HttpPost("{userId}/move-down")]
-    public async Task<ActionResult<ActionResponseDto>> MoveDown(int userId)
+    public async Task<IActionResult> MoveDown(int userId)
     {
-        throw new NotImplementedException();
+        var isMovedUp = await service.MoveDown(userId);
+        return isMovedUp ? Ok() : NotFound();
     }
 }

@@ -9,39 +9,56 @@ public class UsersRepository(AppDbContext context)
     public async Task<bool> Create(UserEntity entity)
     {
         entity.IsSelected = false;
-        var lastUser = context.Users
+        var lastUser = await context.Users
             .OrderBy(user => user.Order)
-            .LastOrDefault();
+            .LastOrDefaultAsync();
         entity.Order = lastUser is null ? 0 : lastUser.Order + 1;
-        var now = DateTime.Now;
-        entity.CreatedAt = now;
-        entity.UpdatedAt = now;
-        context.Users.Add(entity);
+        entity.CreatedAt = DateTime.Now;
+        entity.UpdatedAt = DateTime.Now;
+        await context.Users.AddAsync(entity);
         await context.SaveChangesAsync();
         return true;
     }
 
     public async Task<List<UserEntity>> ReadAll()
     {
-        return await context.Users
-            .OrderBy(user => user.Order)
-            .AsNoTracking()
-            .ToListAsync();
+        var users = await context.Users.OrderBy(user => user.Order).ToListAsync();
+        if (users is null)
+        {
+            return [];
+        }
+        return users;
     }
 
-    public async Task<UserEntity> ReadById(int userId)
+    public async Task<UserEntity?> ReadById(int userId)
     {
         return await context.Users.FirstOrDefaultAsync(user => user.UserId == userId);
     }
 
-    public void Update()
+    public async Task<bool> Update(int userId, UserEntity entity)
     {
-        throw new NotImplementedException();
+        var userToUpdate = await context.Users.FirstOrDefaultAsync(user => user.UserId == userId);
+        if (userToUpdate is null)
+        {
+            return false;
+        }
+        userToUpdate.FirstName = entity.FirstName;
+        userToUpdate.LastName = entity.LastName;
+        userToUpdate.Email = entity.Email;
+        userToUpdate.PhoneNumber = entity.PhoneNumber;
+        userToUpdate.City = entity.City;
+        userToUpdate.Country = entity.Country;
+        userToUpdate.IsSelected = entity.IsSelected;
+        userToUpdate.Order = entity.Order;
+        userToUpdate.UpdatedAt = DateTime.Now;
+        context.Users.Update(userToUpdate);
+        await context.SaveChangesAsync();
+        return true;
     }
 
     public async Task<bool> Delete(int userId)
     {
-        var userToDelete = context.Users.FirstOrDefault(user => user.UserId == userId);
+        var userToDelete = await context.Users.FirstOrDefaultAsync(user => user.UserId == userId);
         if (userToDelete is null)
         {
             return false;

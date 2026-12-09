@@ -1,6 +1,47 @@
 @ResumeMakerApi_HostAddress = http://localhost:5145
 
+###
+
+POST {{ResumeMakerApi_HostAddress}}/api/users/1/select
+Accept: application/json
+Content-Type: application/json
+
+###
+
+POST {{ResumeMakerApi_HostAddress}}/api/users/1/deselect
+Accept: application/json
+Content-Type: application/json
+
+###
+
 POST {{ResumeMakerApi_HostAddress}}/api/users/
+Accept: application/json
+Content-Type: application/json
+
+{
+  "FirstName": "Anna",
+  "LastName": "Olejarczyk",
+  "Email": "jakub.olejarczyk@outlook.com",
+  "PhoneNumber": "+48 501 007 197",
+  "City": "Kielce",
+  "Country": "Poland"
+}
+
+###
+
+GET {{ResumeMakerApi_HostAddress}}/api/users/
+Accept: application/json
+Content-Type: application/json
+
+###
+
+GET {{ResumeMakerApi_HostAddress}}/api/users/1
+Accept: application/json
+Content-Type: application/json
+
+###
+
+PUT {{ResumeMakerApi_HostAddress}}/api/users/1
 Accept: application/json
 Content-Type: application/json
 
@@ -15,17 +56,20 @@ Content-Type: application/json
 
 ###
 
-GET {{ResumeMakerApi_HostAddress}}/api/users/
+DELETE {{ResumeMakerApi_HostAddress}}/api/users/2
+Accept: application/json
 Content-Type: application/json
 
 ###
 
-GET {{ResumeMakerApi_HostAddress}}/api/users/5
+POST {{ResumeMakerApi_HostAddress}}/api/users/3/move-up
+Accept: application/json
 Content-Type: application/json
 
 ###
 
-DELETE {{ResumeMakerApi_HostAddress}}/api/users/3
+POST {{ResumeMakerApi_HostAddress}}/api/users/3/move-down
+Accept: application/json
 Content-Type: application/json
 
 ###
