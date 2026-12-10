@@ -1,11 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ResumeMakerApi.Source.Entities;
 
 [Table("users", Schema = "rma")]
-[Index(nameof(Email), IsUnique = true)]
 public class UserEntity
 {
     [Key]

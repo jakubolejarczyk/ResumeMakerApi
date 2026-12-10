@@ -12,8 +12,8 @@ using ResumeMakerApi.Source.Contexts;
 namespace ResumeMakerApi.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261209212952_Init")]
-partial class _20261209212952_Init
+[Migration("20261210120519_Init")]
+partial class _20261210120519_Init
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -517,7 +517,7 @@ partial class _20261209212952_Init
 
                 b.Property<string>("Email")
                     .IsRequired()
-                    .HasColumnType("nvarchar(450)")
+                    .HasColumnType("nvarchar(max)")
                     .HasColumnName("email");
 
                 b.Property<string>("FirstName")
@@ -548,9 +548,6 @@ partial class _20261209212952_Init
                     .HasColumnName("updated_at");
 
                 b.HasKey("UserId");
-
-                b.HasIndex("Email")
-                    .IsUnique();
 
                 b.ToTable("users", "rma");
             });

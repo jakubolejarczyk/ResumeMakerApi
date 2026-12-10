@@ -35,6 +35,13 @@ public class UsersService(AppDbContext context, UsersMapper mapper)
     {
         var entity = mapper.MapRequestDtoToEntity(requestDto);
         if (entity is null) return false;
+        entity.IsSelected = false;
+        var lastEntity = await context.Users
+            .OrderByDescending(user => user.Position)
+            .FirstOrDefaultAsync();
+        entity.Position = lastEntity is null ? 0 : lastEntity.Position + 1;
+        entity.CreatedAt = DateTime.Now;
+        entity.UpdatedAt = DateTime.Now;
         await context.Users.AddAsync(entity);
         await context.SaveChangesAsync();
         return true;
@@ -69,6 +76,7 @@ public class UsersService(AppDbContext context, UsersMapper mapper)
         entity.PhoneNumber = requestDto.PhoneNumber;
         entity.City = requestDto.City;
         entity.Country = requestDto.Country;
+        entity.UpdatedAt = DateTime.Now;
         context.Users.Update(entity);
         await context.SaveChangesAsync();
         return true;
