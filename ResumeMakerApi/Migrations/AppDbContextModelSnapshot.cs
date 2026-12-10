@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261210120519_Init";
+    public override string LastMigrationId => "20261210132546_Init";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -299,47 +299,39 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 var linkId = b.Property<int>("LinkId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int")
-                    .HasColumnName("link_id")
-                    .HasColumnOrder(0);
+                    .HasColumnName("link_id");
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(linkId);
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("created_at")
-                    .HasColumnOrder(5);
+                    .HasColumnName("created_at");
 
-                b.Property<bool>("IsActive")
+                b.Property<bool>("IsVisible")
                     .HasColumnType("bit")
-                    .HasColumnName("is_active")
-                    .HasColumnOrder(3);
+                    .HasColumnName("is_visible");
 
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("name")
-                    .HasColumnOrder(1);
+                    .HasColumnName("name");
 
-                b.Property<int>("Order")
+                b.Property<int>("Position")
                     .HasColumnType("int")
-                    .HasColumnName("order")
-                    .HasColumnOrder(4);
+                    .HasColumnName("position");
 
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("updated_at")
-                    .HasColumnOrder(6);
+                    .HasColumnName("updated_at");
 
                 b.Property<string>("Url")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("url")
-                    .HasColumnOrder(2);
+                    .HasColumnName("url");
 
                 b.Property<int>("UserId")
                     .HasColumnType("int")
-                    .HasColumnName("user_id")
-                    .HasColumnOrder(7);
+                    .HasColumnName("user_id");
 
                 b.HasKey("LinkId");
 
