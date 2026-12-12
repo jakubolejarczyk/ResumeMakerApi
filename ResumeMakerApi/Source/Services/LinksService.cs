@@ -13,6 +13,7 @@ public class LinksService(AppDbContext context, LinksMapper mapper)
         var entity = mapper.MapRequestDtoToEntity(requestDto);
         if (entity is null) return false;
         var lastEntity = await context.Links
+            .Where(link => link.UserId == entity.UserId)
             .OrderByDescending(link => link.Position)
             .FirstOrDefaultAsync();
         entity.Position = lastEntity is null ? 0 : lastEntity.Position + 1;

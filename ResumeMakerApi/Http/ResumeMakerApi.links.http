@@ -9,9 +9,9 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "UserId": 1,
-  "Name": "GitHub",
-  "Url": "www.github.com",
+  "UserId": 2,
+  "Name": "LeetCode",
+  "Url": "https://leetcode.com/u/JakubOlejarczyk/",
   "IsVisible": true
 }
 
