@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace ResumeMakerApi.Migrations;
 
 /// <inheritdoc />
-public partial class _20261210132546_Init : Migration
+public partial class _20261212215222_Init : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
