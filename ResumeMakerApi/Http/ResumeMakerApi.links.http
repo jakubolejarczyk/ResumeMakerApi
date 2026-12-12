@@ -1,0 +1,67 @@
+@ResumeMakerApi_HostAddress = http://localhost:5145
+@LinkId = 1
+@UserId = 1
+
+###
+
+POST {{ResumeMakerApi_HostAddress}}/api/links/
+Accept: application/json
+Content-Type: application/json
+
+{
+  "UserId": 1,
+  "Name": "GitHub",
+  "Url": "www.github.com",
+  "IsVisible": true
+}
+
+###
+
+GET {{ResumeMakerApi_HostAddress}}/api/links/
+Accept: application/json
+Content-Type: application/json
+
+###
+
+GET {{ResumeMakerApi_HostAddress}}/api/links/parent/{{UserId}}
+Accept: application/json
+Content-Type: application/json
+
+###
+
+GET {{ResumeMakerApi_HostAddress}}/api/links/{{LinkId}}
+Accept: application/json
+Content-Type: application/json
+
+###
+
+PUT {{ResumeMakerApi_HostAddress}}/api/links/{{LinkId}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "UserId": 1,
+  "Name": "Linkedin",
+  "Url": "www.linkedin.com",
+  "IsVisible": true
+}
+
+###
+
+DELETE {{ResumeMakerApi_HostAddress}}/api/links/{{UserId}}
+Accept: application/json
+Content-Type: application/json
+
+###
+
+POST {{ResumeMakerApi_HostAddress}}/api/links/{{LinkId}}/move-up
+Accept: application/json
+Content-Type: application/json
+
+###
+
+POST {{ResumeMakerApi_HostAddress}}/api/links/{{LinkId}}/move-down
+Accept: application/json
+Content-Type: application/json
+
+###
