@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace ResumeMakerApi.Migrations;
 
 /// <inheritdoc />
-public partial class _20261213100744_Init : Migration
+public partial class _20261213183057_Init : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -128,27 +128,27 @@ public partial class _20261213100744_Init : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "educatiions",
+            name: "educations",
             schema: "rma",
             columns: table => new
             {
                 education_id = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
+                resume_id = table.Column<int>(type: "int", nullable: false),
                 institution_name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 field_of_study = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 degree = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 start_date = table.Column<DateTime>(type: "datetime2", nullable: false),
                 end_date = table.Column<DateTime>(type: "datetime2", nullable: true),
-                order = table.Column<int>(type: "int", nullable: false),
+                position = table.Column<int>(type: "int", nullable: false),
                 created_at = table.Column<DateTime>(type: "datetime2", nullable: false),
-                updated_at = table.Column<DateTime>(type: "datetime2", nullable: false),
-                resume_id = table.Column<int>(type: "int", nullable: false)
+                updated_at = table.Column<DateTime>(type: "datetime2", nullable: false)
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_educatiions", x => x.education_id);
+                table.PrimaryKey("PK_educations", x => x.education_id);
                 table.ForeignKey(
-                    name: "FK_educatiions_resumes_resume_id",
+                    name: "FK_educations_resumes_resume_id",
                     column: x => x.resume_id,
                     principalSchema: "rma",
                     principalTable: "resumes",
@@ -266,9 +266,9 @@ public partial class _20261213100744_Init : Migration
             column: "user_id");
 
         migrationBuilder.CreateIndex(
-            name: "IX_educatiions_resume_id",
+            name: "IX_educations_resume_id",
             schema: "rma",
-            table: "educatiions",
+            table: "educations",
             column: "resume_id");
 
         migrationBuilder.CreateIndex(
@@ -316,7 +316,7 @@ public partial class _20261213100744_Init : Migration
             schema: "rma");
 
         migrationBuilder.DropTable(
-            name: "educatiions",
+            name: "educations",
             schema: "rma");
 
         migrationBuilder.DropTable(

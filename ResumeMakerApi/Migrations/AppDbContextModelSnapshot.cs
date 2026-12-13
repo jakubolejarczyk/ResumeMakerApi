@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213100744_Init";
+    public override string LastMigrationId => "20261213183057_Init";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -132,64 +132,54 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 var educationId = b.Property<int>("EducationId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int")
-                    .HasColumnName("education_id")
-                    .HasColumnOrder(0);
+                    .HasColumnName("education_id");
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(educationId);
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("created_at")
-                    .HasColumnOrder(7);
+                    .HasColumnName("created_at");
 
                 b.Property<string>("Degree")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("degree")
-                    .HasColumnOrder(3);
+                    .HasColumnName("degree");
 
                 b.Property<DateTime?>("EndDate")
                     .HasColumnType("datetime2")
-                    .HasColumnName("end_date")
-                    .HasColumnOrder(5);
+                    .HasColumnName("end_date");
 
                 b.Property<string>("FieldOfStudy")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("field_of_study")
-                    .HasColumnOrder(2);
+                    .HasColumnName("field_of_study");
 
                 b.Property<string>("InstitutionName")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("institution_name")
-                    .HasColumnOrder(1);
+                    .HasColumnName("institution_name");
 
-                b.Property<int>("Order")
+                b.Property<int>("Position")
                     .HasColumnType("int")
-                    .HasColumnName("order")
-                    .HasColumnOrder(6);
+                    .HasColumnName("position");
 
                 b.Property<int>("ResumeId")
                     .HasColumnType("int")
-                    .HasColumnName("resume_id")
-                    .HasColumnOrder(9);
+                    .HasColumnName("resume_id");
 
                 b.Property<DateTime>("StartDate")
                     .HasColumnType("datetime2")
-                    .HasColumnName("start_date")
-                    .HasColumnOrder(4);
+                    .HasColumnName("start_date");
 
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("updated_at")
-                    .HasColumnOrder(8);
+                    .HasColumnName("updated_at");
 
                 b.HasKey("EducationId");
 
                 b.HasIndex("ResumeId");
 
-                b.ToTable("educatiions", "rma");
+                b.ToTable("educations", "rma");
             });
 
         modelBuilder.Entity("ResumeMakerApi.Source.Entities.ExperienceDescriptionEntity", b =>
