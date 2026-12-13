@@ -7,42 +7,42 @@ namespace ResumeMakerApi.Source.Entities;
 public class ResumeEntity
 {
     [Key]
-    [Column("resume_id", Order = 0)]
     [Required]
+    [Column("resume_id")]
     public int ResumeId { get; set; }
 
-    [Column("name", Order = 1)]
     [Required]
-    public string Name { get; set; } = string.Empty;
-
-    [Column("job_title", Order = 2)]
-    [Required]
-    public string JobTitle { get; set; } = string.Empty;
-
-    [Column("summary", Order = 3)]
-    [Required]
-    public string Summary { get; set; } = string.Empty;
-
-    [Column("is_selected", Order = 4)]
-    [Required]
-    public bool IsSelected { get; set; }
-
-    [Column("order", Order = 5)]
-    [Required]
-    public int Order { get; set; }
-
-    [Column("created_at", Order = 6)]
-    [Required]
-    public DateTime CreatedAt { get; set; }
-
-    [Column("updated_at", Order = 7)]
-    [Required]
-    public DateTime UpdatedAt { get; set; }
-
-    [Column("user_id", Order = 8)]
-    [Required]
+    [Column("user_id")]
     [ForeignKey(nameof(UserEntity))]
     public int UserId { get; set; }
+
+    [Required]
+    [Column("name")]
+    public string Name { get; set; } = string.Empty;
+
+    [Required]
+    [Column("job_title")]
+    public string JobTitle { get; set; } = string.Empty;
+
+    [Required]
+    [Column("summary")]
+    public string Summary { get; set; } = string.Empty;
+
+    [Required]
+    [Column("is_selected")]
+    public bool IsSelected { get; set; }
+
+    [Required]
+    [Column("position")]
+    public int Position { get; set; }
+
+    [Required]
+    [Column("created_at")]
+    public DateTime CreatedAt { get; set; }
+
+    [Required]
+    [Column("updated_at")]
+    public DateTime UpdatedAt { get; set; }
 
     public UserEntity User { get; set; } = null!;
 

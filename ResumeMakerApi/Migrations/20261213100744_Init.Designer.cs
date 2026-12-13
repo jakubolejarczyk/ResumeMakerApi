@@ -12,8 +12,8 @@ using ResumeMakerApi.Source.Contexts;
 namespace ResumeMakerApi.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261212215222_Init")]
-partial class _20261212215222_Init
+[Migration("20261213100744_Init")]
+partial class _20261213100744_Init
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -343,53 +343,44 @@ partial class _20261212215222_Init
                 var resumeId = b.Property<int>("ResumeId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int")
-                    .HasColumnName("resume_id")
-                    .HasColumnOrder(0);
+                    .HasColumnName("resume_id");
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(resumeId);
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("created_at")
-                    .HasColumnOrder(6);
+                    .HasColumnName("created_at");
 
                 b.Property<bool>("IsSelected")
                     .HasColumnType("bit")
-                    .HasColumnName("is_selected")
-                    .HasColumnOrder(4);
+                    .HasColumnName("is_selected");
 
                 b.Property<string>("JobTitle")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("job_title")
-                    .HasColumnOrder(2);
+                    .HasColumnName("job_title");
 
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("name")
-                    .HasColumnOrder(1);
+                    .HasColumnName("name");
 
-                b.Property<int>("Order")
+                b.Property<int>("Position")
                     .HasColumnType("int")
-                    .HasColumnName("order")
-                    .HasColumnOrder(5);
+                    .HasColumnName("position");
 
                 b.Property<string>("Summary")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("summary")
-                    .HasColumnOrder(3);
+                    .HasColumnName("summary");
 
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("updated_at")
-                    .HasColumnOrder(7);
+                    .HasColumnName("updated_at");
 
                 b.Property<int>("UserId")
                     .HasColumnType("int")
-                    .HasColumnName("user_id")
-                    .HasColumnOrder(8);
+                    .HasColumnName("user_id");
 
                 b.HasKey("ResumeId");
 

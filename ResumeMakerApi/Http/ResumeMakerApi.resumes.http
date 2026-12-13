@@ -1,0 +1,79 @@
+@ResumeMakerApi_HostAddress = http://localhost:5145
+@ResumeId = 1
+@UserId = 1
+
+###
+
+POST {{ResumeMakerApi_HostAddress}}/api/resumes/{{ResumeId}}/select
+Accept: application/json
+Content-Type: application/json
+
+###
+
+POST {{ResumeMakerApi_HostAddress}}/api/resumes/{{ResumeId}}/deselect
+Accept: application/json
+Content-Type: application/json
+
+###
+
+POST {{ResumeMakerApi_HostAddress}}/api/resumes/
+Accept: application/json
+Content-Type: application/json
+
+{
+  "UserId": 2,
+  "Name": "Jakub_Olejarczyk_CV",
+  "JobTitle": "Software Engineer",
+  "Summary": "Software Engineer with 6 years of experience in full-stack web development using Angular and ASP.NET. Experienced in designing and developing web applications, REST APIs, and backend services. I place strong emphasis on code quality, performance, clean architecture, and maintainability when developing reliable and scalable solutions."
+}
+
+###
+
+GET {{ResumeMakerApi_HostAddress}}/api/resumes/
+Accept: application/json
+Content-Type: application/json
+
+###
+
+GET {{ResumeMakerApi_HostAddress}}/api/resumes/parent/{{UserId}}
+Accept: application/json
+Content-Type: application/json
+
+###
+
+GET {{ResumeMakerApi_HostAddress}}/api/resumes/{{ResumeId}}
+Accept: application/json
+Content-Type: application/json
+
+###
+
+PUT {{ResumeMakerApi_HostAddress}}/api/resumes/{{ResumeId}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "UserId": 2,
+  "Name": "Jakub_Olejarczyk_CV",
+  "JobTitle": "Software Engineer",
+  "Summary": "Software Engineer with 6 years of experience in full-stack web development using Angular and ASP.NET. Experienced in designing and developing web applications, REST APIs, and backend services. I place strong emphasis on code quality, performance, clean architecture, and maintainability when developing reliable and scalable solutions."
+}
+
+###
+
+DELETE {{ResumeMakerApi_HostAddress}}/api/resumes/{{ResumeId}}
+Accept: application/json
+Content-Type: application/json
+
+###
+
+POST {{ResumeMakerApi_HostAddress}}/api/resumes/{{ResumeId}}/move-up
+Accept: application/json
+Content-Type: application/json
+
+###
+
+POST {{ResumeMakerApi_HostAddress}}/api/resumes/{{ResumeId}}/move-down
+Accept: application/json
+Content-Type: application/json
+
+###
