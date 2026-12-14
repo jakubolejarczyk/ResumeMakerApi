@@ -12,8 +12,8 @@ using ResumeMakerApi.Source.Contexts;
 namespace ResumeMakerApi.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261214092035_Init")]
-partial class _20261214092035_Init
+[Migration("20261214141641_Init")]
+partial class _20261214141641_Init
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -228,52 +228,43 @@ partial class _20261214092035_Init
                 var experienceId = b.Property<int>("ExperienceId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int")
-                    .HasColumnName("experience_id")
-                    .HasColumnOrder(0);
+                    .HasColumnName("experience_id");
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(experienceId);
 
                 b.Property<string>("CompanyName")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("company_name")
-                    .HasColumnOrder(1);
+                    .HasColumnName("company_name");
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("created_at")
-                    .HasColumnOrder(6);
+                    .HasColumnName("created_at");
 
                 b.Property<DateTime?>("EndDate")
                     .HasColumnType("datetime2")
-                    .HasColumnName("end_date")
-                    .HasColumnOrder(4);
+                    .HasColumnName("end_date");
 
                 b.Property<string>("JobTitle")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("job_title")
-                    .HasColumnOrder(2);
+                    .HasColumnName("job_title");
 
-                b.Property<int>("Order")
+                b.Property<int>("Position")
                     .HasColumnType("int")
-                    .HasColumnName("order")
-                    .HasColumnOrder(5);
+                    .HasColumnName("position");
 
                 b.Property<int>("ResumeId")
                     .HasColumnType("int")
-                    .HasColumnName("resume_id")
-                    .HasColumnOrder(8);
+                    .HasColumnName("resume_id");
 
                 b.Property<DateTime>("StartDate")
                     .HasColumnType("datetime2")
-                    .HasColumnName("start_date")
-                    .HasColumnOrder(3);
+                    .HasColumnName("start_date");
 
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("updated_at")
-                    .HasColumnOrder(7);
+                    .HasColumnName("updated_at");
 
                 b.HasKey("ExperienceId");
 

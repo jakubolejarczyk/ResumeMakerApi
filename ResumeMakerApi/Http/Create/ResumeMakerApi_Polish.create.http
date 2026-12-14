@@ -114,4 +114,31 @@ Content-Type: application/json
   "EndYear": 2026
 }
 
+### 5.1) Create experience APR System (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/experiences
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "CompanyName": "APR System",
+  "JobTitle": "Software Engineer",
+  "StartDate": "2020-07-01 00:00:00",
+  "EndDate": "2025-02-28 00:00:00"
+}
+
+### 5.2) Create experience Primaris (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/experiences
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "CompanyName": "Primaris Services",
+  "JobTitle": "Software Engineer",
+  "StartDate": "2025-06-01 00:00:00"
+}
+
 ###
