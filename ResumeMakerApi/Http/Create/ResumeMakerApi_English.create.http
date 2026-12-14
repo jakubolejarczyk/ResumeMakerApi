@@ -99,7 +99,7 @@ Content-Type: application/json
   "EndYear": 2026
 }
 
-### 5.1) Create experience APR System (polish)
+### 5.1) Create experience APR System (english)
 
 POST {{ResumeMakerApi_HostAddress}}/experiences
 Accept: application/json
@@ -113,7 +113,7 @@ Content-Type: application/json
   "EndDate": "2025-02-28T00:00:00"
 }
 
-### 5.2) Create experience Primaris (polish)
+### 5.2) Create experience Primaris (english)
 
 POST {{ResumeMakerApi_HostAddress}}/experiences
 Accept: application/json
@@ -126,4 +126,4 @@ Content-Type: application/json
   "StartDate": "2025-06-01T00:00:00"
 }
 
-###
+### 6.1) Create experience description APR System 1 (english)

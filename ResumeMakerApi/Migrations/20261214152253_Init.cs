@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace ResumeMakerApi.Migrations;
 
 /// <inheritdoc />
-public partial class _20261214141641_Init : Migration
+public partial class _20261214152253_Init : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -216,11 +216,11 @@ public partial class _20261214141641_Init : Migration
             {
                 experience_description_id = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
+                experience_id = table.Column<int>(type: "int", nullable: false),
                 description = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                order = table.Column<int>(type: "int", nullable: false),
+                position = table.Column<int>(type: "int", nullable: false),
                 created_at = table.Column<DateTime>(type: "datetime2", nullable: false),
-                updated_at = table.Column<DateTime>(type: "datetime2", nullable: false),
-                experience_id = table.Column<int>(type: "int", nullable: false)
+                updated_at = table.Column<DateTime>(type: "datetime2", nullable: false)
             },
             constraints: table =>
             {

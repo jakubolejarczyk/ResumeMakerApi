@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214141641_Init";
+    public override string LastMigrationId => "20261214152253_Init";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -187,36 +187,30 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 var experienceDescriptionId = b.Property<int>("ExperienceDescriptionId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int")
-                    .HasColumnName("experience_description_id")
-                    .HasColumnOrder(0);
+                    .HasColumnName("experience_description_id");
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(experienceDescriptionId);
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("created_at")
-                    .HasColumnOrder(3);
+                    .HasColumnName("created_at");
 
                 b.Property<string>("Description")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("description")
-                    .HasColumnOrder(1);
+                    .HasColumnName("description");
 
                 b.Property<int>("ExperienceId")
                     .HasColumnType("int")
-                    .HasColumnName("experience_id")
-                    .HasColumnOrder(5);
+                    .HasColumnName("experience_id");
 
-                b.Property<int>("Order")
+                b.Property<int>("Position")
                     .HasColumnType("int")
-                    .HasColumnName("order")
-                    .HasColumnOrder(2);
+                    .HasColumnName("position");
 
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("updated_at")
-                    .HasColumnOrder(4);
+                    .HasColumnName("updated_at");
 
                 b.HasKey("ExperienceDescriptionId");
 

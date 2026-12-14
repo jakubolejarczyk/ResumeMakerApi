@@ -12,8 +12,8 @@ using ResumeMakerApi.Source.Contexts;
 namespace ResumeMakerApi.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261214141641_Init")]
-partial class _20261214141641_Init
+[Migration("20261214152253_Init")]
+partial class _20261214152253_Init
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -185,36 +185,30 @@ partial class _20261214141641_Init
                 var experienceDescriptionId = b.Property<int>("ExperienceDescriptionId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int")
-                    .HasColumnName("experience_description_id")
-                    .HasColumnOrder(0);
+                    .HasColumnName("experience_description_id");
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(experienceDescriptionId);
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("created_at")
-                    .HasColumnOrder(3);
+                    .HasColumnName("created_at");
 
                 b.Property<string>("Description")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("description")
-                    .HasColumnOrder(1);
+                    .HasColumnName("description");
 
                 b.Property<int>("ExperienceId")
                     .HasColumnType("int")
-                    .HasColumnName("experience_id")
-                    .HasColumnOrder(5);
+                    .HasColumnName("experience_id");
 
-                b.Property<int>("Order")
+                b.Property<int>("Position")
                     .HasColumnType("int")
-                    .HasColumnName("order")
-                    .HasColumnOrder(2);
+                    .HasColumnName("position");
 
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("updated_at")
-                    .HasColumnOrder(4);
+                    .HasColumnName("updated_at");
 
                 b.HasKey("ExperienceDescriptionId");
 
