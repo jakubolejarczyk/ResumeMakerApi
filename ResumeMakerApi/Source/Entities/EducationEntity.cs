@@ -29,11 +29,11 @@ public class EducationEntity
     public string Degree { get; set; } = string.Empty;
 
     [Required]
-    [Column("start_date")]
-    public DateTime StartDate { get; set; }
+    [Column("start_year")]
+    public int StartYear { get; set; }
 
-    [Column("end_date")]
-    public DateTime? EndDate { get; set; }
+    [Column("end_year")]
+    public int? EndYear { get; set; }
 
     [Required]
     [Column("position")]

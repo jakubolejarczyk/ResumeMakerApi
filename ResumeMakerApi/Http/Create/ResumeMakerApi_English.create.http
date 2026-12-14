@@ -1,0 +1,102 @@
+@ResumeMakerApi_HostAddress = http://localhost:5145/api
+@UserId = 2
+@ResumeId = 2
+
+### 1) Create user (english)
+
+POST {{ResumeMakerApi_HostAddress}}/users
+Accept: application/json
+Content-Type: application/json
+
+{
+  "FirstName": "Jakub",
+  "LastName": "Olejarczyk",
+  "Email": "jakub.olejarczyk@outlook.com",
+  "PhoneNumber": "+48 501 007 197",
+  "City": "Kielce",
+  "Country": "Poland"
+}
+
+### 2.1) Create link LinkedIn (english)
+
+POST {{ResumeMakerApi_HostAddress}}/links
+Accept: application/json
+Content-Type: application/json
+
+{
+  "UserId": {{UserId}},
+  "Name": "LinkedIn",
+  "Url": "https://www.linkedin.com/in/jakub-olejarczyk/",
+  "IsVisible": true
+}
+
+### 2.2) Create link GitHub (english)
+
+POST {{ResumeMakerApi_HostAddress}}/links
+Accept: application/json
+Content-Type: application/json
+
+{
+  "UserId": {{UserId}},
+  "Name": "GitHub",
+  "Url": "https://github.com/jakubolejarczyk/",
+  "IsVisible": true
+}
+
+### 2.3) Create link LeetCode (english)
+
+POST {{ResumeMakerApi_HostAddress}}/links
+Accept: application/json
+Content-Type: application/json
+
+{
+  "UserId": {{UserId}},
+  "Name": "LeetCode",
+  "Url": "https://leetcode.com/u/JakubOlejarczyk/",
+  "IsVisible": true
+}
+
+### 3) Create resume (english)
+
+POST {{ResumeMakerApi_HostAddress}}/resumes
+Accept: application/json
+Content-Type: application/json
+
+{
+  "UserId": {{UserId}},
+  "Name": "Jakub_Olejarczyk_CV",
+  "JobTitle": "Software Engineer",
+  "Summary": "Software Engineer with 6 years of experience in full-stack web development using Angular and ASP.NET. Experienced in designing and developing web applications, REST APIs, and backend services. I place strong emphasis on code quality, performance, clean architecture, and maintainability when developing reliable and scalable solutions."
+}
+
+### 4.1) Create education ujk (english)
+
+POST {{ResumeMakerApi_HostAddress}}/educations
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "InstitutionName": "Jan Kochanowski University of Kielce",
+  "FieldOfStudy": "Computer Science",
+  "Degree": "Bachelor of Engineering",
+  "StartYear": 2017,
+  "EndYear": 2021
+}
+
+### 4.2) Create education psk (english)
+
+POST {{ResumeMakerApi_HostAddress}}/educations
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "InstitutionName": "Kielce University of Technology",
+  "FieldOfStudy": "Computer Science",
+  "Degree": "Master of Science",
+  "StartYear": 2024,
+  "EndYear": 2026
+}
+
+###

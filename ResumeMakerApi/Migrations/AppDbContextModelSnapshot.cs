@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213183057_Init";
+    public override string LastMigrationId => "20261214092035_Init";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -145,9 +145,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(max)")
                     .HasColumnName("degree");
 
-                b.Property<DateTime?>("EndDate")
-                    .HasColumnType("datetime2")
-                    .HasColumnName("end_date");
+                b.Property<int?>("EndYear")
+                    .HasColumnType("int")
+                    .HasColumnName("end_year");
 
                 b.Property<string>("FieldOfStudy")
                     .IsRequired()
@@ -167,9 +167,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("int")
                     .HasColumnName("resume_id");
 
-                b.Property<DateTime>("StartDate")
-                    .HasColumnType("datetime2")
-                    .HasColumnName("start_date");
+                b.Property<int>("StartYear")
+                    .HasColumnType("int")
+                    .HasColumnName("start_year");
 
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2")

@@ -1,0 +1,117 @@
+@ResumeMakerApi_HostAddress = http://localhost:5145/api
+@UserId = 1
+@ResumeId = 1
+
+### 1) Create user (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/users
+Accept: application/json
+Content-Type: application/json
+
+{
+  "FirstName": "Jakub",
+  "LastName": "Olejarczyk",
+  "Email": "jakub.olejarczyk@outlook.com",
+  "PhoneNumber": "+48 501 007 197",
+  "City": "Kielce",
+  "Country": "Polska"
+}
+
+### 2.1) Create link LinkedIn (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/links
+Accept: application/json
+Content-Type: application/json
+
+{
+  "UserId": {{UserId}},
+  "Name": "LinkedIn",
+  "Url": "https://www.linkedin.com/in/jakub-olejarczyk/",
+  "IsVisible": true
+}
+
+### 2.2) Create link GitHub (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/links
+Accept: application/json
+Content-Type: application/json
+
+{
+  "UserId": {{UserId}},
+  "Name": "GitHub",
+  "Url": "https://github.com/jakubolejarczyk/",
+  "IsVisible": true
+}
+
+### 2.3) Create link LeetCode (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/links
+Accept: application/json
+Content-Type: application/json
+
+{
+  "UserId": {{UserId}},
+  "Name": "LeetCode",
+  "Url": "https://leetcode.com/u/JakubOlejarczyk/",
+  "IsVisible": true
+}
+
+### 3) Create resume (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/resumes
+Accept: application/json
+Content-Type: application/json
+
+{
+  "UserId": {{UserId}},
+  "Name": "Jakub_Olejarczyk_CV",
+  "JobTitle": "Software Engineer",
+  "Summary": "Software Engineer z 6-letnim doświadczeniem w tworzeniu aplikacji webowych w modelu full-stack, z użyciem Angular i ASP.NET. Mam doświadczenie w projektowaniu i rozwijaniu aplikacji webowych, REST API oraz usług backendowych. W swojej pracy dużą wagę przykładam do jakości kodu, wydajności, czystej architektury i łatwości utrzymania tworzonych rozwiązań."
+}
+
+###
+
+### 3) Create resume (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/resumes
+Accept: application/json
+Content-Type: application/json
+
+{
+  "UserId": {{UserId}},
+  "Name": "Jakub_Olejarczyk_CV",
+  "JobTitle": "Software Engineer",
+  "Summary": "Software Engineer z 6-letnim doświadczeniem w tworzeniu aplikacji webowych w modelu full-stack, z użyciem Angular i ASP.NET. Mam doświadczenie w projektowaniu i rozwijaniu aplikacji webowych, REST API oraz usług backendowych. W swojej pracy dużą wagę przykładam do jakości kodu, wydajności, czystej architektury i łatwości utrzymania tworzonych rozwiązań."
+}
+
+### 4.1) Create education ujk (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/educations
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "InstitutionName": "Uniwersytet Jana Kochanowskiego w Kielcach",
+  "FieldOfStudy": "Informatyka",
+  "Degree": "Inżynier",
+  "StartYear": 2017,
+  "EndYear": 2021
+}
+
+### 4.2) Create education psk (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/educations
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "InstitutionName": "Politechnika Świętokrzyska",
+  "FieldOfStudy": "Informatyka",
+  "Degree": "Magister",
+  "StartYear": 2024,
+  "EndYear": 2026
+}
+
+###

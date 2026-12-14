@@ -12,8 +12,8 @@ using ResumeMakerApi.Source.Contexts;
 namespace ResumeMakerApi.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261213183057_Init")]
-partial class _20261213183057_Init
+[Migration("20261214092035_Init")]
+partial class _20261214092035_Init
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -143,9 +143,9 @@ partial class _20261213183057_Init
                     .HasColumnType("nvarchar(max)")
                     .HasColumnName("degree");
 
-                b.Property<DateTime?>("EndDate")
-                    .HasColumnType("datetime2")
-                    .HasColumnName("end_date");
+                b.Property<int?>("EndYear")
+                    .HasColumnType("int")
+                    .HasColumnName("end_year");
 
                 b.Property<string>("FieldOfStudy")
                     .IsRequired()
@@ -165,9 +165,9 @@ partial class _20261213183057_Init
                     .HasColumnType("int")
                     .HasColumnName("resume_id");
 
-                b.Property<DateTime>("StartDate")
-                    .HasColumnType("datetime2")
-                    .HasColumnName("start_date");
+                b.Property<int>("StartYear")
+                    .HasColumnType("int")
+                    .HasColumnName("start_year");
 
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2")

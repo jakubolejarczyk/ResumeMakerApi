@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace ResumeMakerApi.Migrations;
 
 /// <inheritdoc />
-public partial class _20261213183057_Init : Migration
+public partial class _20261214092035_Init : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -138,8 +138,8 @@ public partial class _20261213183057_Init : Migration
                 institution_name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 field_of_study = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 degree = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                start_date = table.Column<DateTime>(type: "datetime2", nullable: false),
-                end_date = table.Column<DateTime>(type: "datetime2", nullable: true),
+                start_year = table.Column<int>(type: "int", nullable: false),
+                end_year = table.Column<int>(type: "int", nullable: true),
                 position = table.Column<int>(type: "int", nullable: false),
                 created_at = table.Column<DateTime>(type: "datetime2", nullable: false),
                 updated_at = table.Column<DateTime>(type: "datetime2", nullable: false)

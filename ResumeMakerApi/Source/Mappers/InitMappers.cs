@@ -4,6 +4,7 @@ public static class InitMappers
 {
     public static void Init(WebApplicationBuilder builder)
     {
+        builder.Services.AddScoped<EducationsMapper>();
         builder.Services.AddScoped<LinksMapper>();
         builder.Services.AddScoped<ResumesMapper>();
         builder.Services.AddScoped<UsersMapper>();
