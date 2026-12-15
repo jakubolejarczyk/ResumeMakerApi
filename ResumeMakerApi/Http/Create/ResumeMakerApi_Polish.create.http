@@ -1,6 +1,7 @@
 @ResumeMakerApi_HostAddress = http://localhost:5145/api
 @UserId = 1
 @ResumeId = 1
+@APRSystemExperienceId = 1
 
 ### 1) Create user (polish)
 
@@ -127,3 +128,91 @@ Content-Type: application/json
 }
 
 ### 6.1) Create experience description APR System 1 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Projektowałem i rozwijałem aplikacje full-stack z wykorzystaniem Angular i ASP.NET Core, implementując warstwy frontendową i backendową oraz zapewniając komunikację między nimi za pośrednictwem API REST opartego na HTTP."
+}
+
+### 6.2) Create experience description APR System 2 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Analizowałem wymagania i założenia biznesowe, projektowałem modele domenowe oraz tworzyłem diagramy UML w Enterprise Architect, wykorzystując modelowanie wizualne do planowania architektury i logiki aplikacyjnej przed rozpoczęciem implementacji."
+}
+
+### 6.3) Create experience description APR System 3 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Tworzyłem rozbudowane interfejsy aplikacji webowych w Angular, projektując komponenty UI, formularze, widoki i mechanizmy interakcji oraz integrując je z usługami zewnętrznymi. Dbałem o spójność, modularność i reużywalność rozwiązań."
+}
+
+### 6.4) Create experience description APR System 4 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Opracowałem i rozwijałem generator kodu, który na podstawie diagramów UML automatycznie generował szkielety projektów frontendowych i backendowych, znacząco skracając czas i obniżając koszty tworzenia nowych aplikacji."
+}
+
+### 6.5) Create experience description APR System 5 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Rozwijałem aplikację webową do planowania i wyznaczania legalnych tras off-road dla motocykli, implementując funkcjonalności frontendowe i backendowe wspierające planowanie tras zgodnych z ograniczeniami prawnymi."
+}
+
+### 6.6) Create experience description APR System 6 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Tworzyłem wewnętrzne narzędzia developerskie, pakiety NPM i narzędzia CLI automatyzujące procesy zespołowe, w tym operacje Git. Opracowałem również niestandardowe reguły ESLint standaryzujące formatowanie i jakość kodu."
+}
+
+### 6.7) Create experience description APR System 7 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Pracowałem w środowisku Nx Monorepo oraz skonfigurowałem Storybook do izolowanego tworzenia, prezentowania i dokumentowania komponentów Angular, usprawniając rozwój współdzielonych elementów UI."
+}
+
+### 6.8) Create experience description APR System 8 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Konfigurowałem i rozwijałem procesy CI/CD oraz tworzyłem testy jednostkowe, automatyzując integrację i dostarczanie oprogramowania oraz zwiększając niezawodność kodu."
+}
+
+###

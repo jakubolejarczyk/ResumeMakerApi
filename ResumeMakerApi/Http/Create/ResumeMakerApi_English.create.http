@@ -1,6 +1,7 @@
 @ResumeMakerApi_HostAddress = http://localhost:5145/api
 @UserId = 2
 @ResumeId = 2
+@APRSystemExperienceId = 3
 
 ### 1) Create user (english)
 
@@ -127,3 +128,91 @@ Content-Type: application/json
 }
 
 ### 6.1) Create experience description APR System 1 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Designed and developed full-stack applications using Angular and ASP.NET Core, implementing frontend and backend layers and enabling communication between them through HTTP-based REST APIs."
+}
+
+### 6.2) Create experience description APR System 2 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Analyzed business requirements and assumptions, designed domain models and created UML diagrams in Enterprise Architect, using visual modeling to plan application architecture and business logic before implementation."
+}
+
+### 6.3) Create experience description APR System 3 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Developed comprehensive web application interfaces using Angular, designing UI components, forms, views and interactive elements, and integrating them with external services while ensuring consistency, modularity and reusability."
+}
+
+### 6.4) Create experience description APR System 4 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Designed and developed a code generation tool that automatically generated frontend and backend project scaffolds based on UML diagrams, significantly reducing the time and cost of creating new applications."
+}
+
+### 6.5) Create experience description APR System 5 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Developed a web application for planning and mapping legal off-road motorcycle routes, implementing frontend and backend functionality to support route planning in compliance with legal restrictions."
+}
+
+### 6.6) Create experience description APR System 6 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Developed internal developer tools, custom NPM packages and CLI tools to automate team workflows, including Git operations. Also created custom ESLint rules to standardize code formatting and quality."
+}
+
+### 6.7) Create experience description APR System 7 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Worked within an Nx Monorepo environment and configured Storybook for the isolated development, presentation and documentation of Angular components, streamlining the development of shared UI elements."
+}
+
+### 6.8) Create experience description APR System 8 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{APRSystemExperienceId}},
+  "Description": "Configured and maintained CI/CD pipelines and developed unit tests, automating software integration and delivery processes while improving code reliability."
+}
+
+###
