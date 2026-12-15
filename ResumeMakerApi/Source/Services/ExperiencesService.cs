@@ -13,7 +13,7 @@ public class ExperiencesService(AppDbContext context, ExperiencesMapper mapper)
         var entity = mapper.MapRequestDtoToEntity(requestDto);
         if (entity is null) return false;
         var lastEntity = await context.Experiences
-            .Where(experience => experience.ExperienceId == entity.ExperienceId)
+            .Where(experience => experience.ResumeId == entity.ResumeId)
             .OrderByDescending(experience => experience.Position)
             .FirstOrDefaultAsync();
         entity.Position = lastEntity is null ? 0 : lastEntity.Position + 1;
