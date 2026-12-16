@@ -2,6 +2,7 @@
 @UserId = 2
 @ResumeId = 2
 @APRSystemExperienceId = 3
+@PrimarisExperienceId = 4
 
 ### 1) Create user (english)
 
@@ -127,7 +128,7 @@ Content-Type: application/json
   "StartDate": "2025-06-01T00:00:00"
 }
 
-### 6.1) Create experience description APR System 1 (english)
+### 6.1) Create experience description APR System 1 (polish)
 
 POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
 Accept: application/json
@@ -135,10 +136,10 @@ Content-Type: application/json
 
 {
   "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Designed and developed full-stack applications using Angular and ASP.NET Core, implementing frontend and backend layers and enabling communication between them through HTTP-based REST APIs."
+  "Description": "Design and development of full-stack applications using Angular and ASP.NET Core, covering frontend, backend, and REST API (HTTP) integration."
 }
 
-### 6.2) Create experience description APR System 2 (english)
+### 6.2) Create experience description APR System 2 (polish)
 
 POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
 Accept: application/json
@@ -146,10 +147,10 @@ Content-Type: application/json
 
 {
   "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Analyzed business requirements and assumptions, designed domain models and created UML diagrams in Enterprise Architect, using visual modeling to plan application architecture and business logic before implementation."
+  "Description": "Analysis of business requirements, design of domain models and application architecture, and creation of UML diagrams using Enterprise Architect."
 }
 
-### 6.3) Create experience description APR System 3 (english)
+### 6.3) Create experience description APR System 3 (polish)
 
 POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
 Accept: application/json
@@ -157,10 +158,10 @@ Content-Type: application/json
 
 {
   "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Developed comprehensive web application interfaces using Angular, designing UI components, forms, views and interactive elements, and integrating them with external services while ensuring consistency, modularity and reusability."
+  "Description": "Development of Angular interfaces (components, forms, views, and integrations with external services), focusing on modularity, consistency, and reusability. Working with Nx Monorepo and configuring Storybook."
 }
 
-### 6.4) Create experience description APR System 4 (english)
+### 6.4) Create experience description APR System 4 (polish)
 
 POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
 Accept: application/json
@@ -168,10 +169,10 @@ Content-Type: application/json
 
 {
   "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Designed and developed a code generation tool that automatically generated frontend and backend project scaffolds based on UML diagrams, significantly reducing the time and cost of creating new applications."
+  "Description": "Development of a UML-based code generator automating frontend and backend project scaffolding, reducing development time and costs. Development of an application for planning legal off-road motorcycle routes."
 }
 
-### 6.5) Create experience description APR System 5 (english)
+### 6.5) Create experience description APR System 5 (polish)
 
 POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
 Accept: application/json
@@ -179,40 +180,73 @@ Content-Type: application/json
 
 {
   "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Developed a web application for planning and mapping legal off-road motorcycle routes, implementing frontend and backend functionality to support route planning in compliance with legal restrictions."
+  "Description": "Development of developer tools, NPM packages, and CLI utilities (automating team workflows and Git operations), custom ESLint rules, unit tests, and configuration and maintenance of CI/CD pipelines."
 }
 
-### 6.6) Create experience description APR System 6 (english)
+### 7.1) Create experience description Primaris 1 (english)
 
 POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
 Accept: application/json
 Content-Type: application/json
 
 {
-  "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Developed internal developer tools, custom NPM packages and CLI tools to automate team workflows, including Git operations. Also created custom ESLint rules to standardize code formatting and quality."
+  "ExperienceId": {{PrimarisExperienceId}},
+  "Description": "End-to-end ownership of projects, from initial concept, requirements analysis, and client consultations through solution design and implementation to testing, deployment, and maintenance."
 }
 
-### 6.7) Create experience description APR System 7 (english)
+### 7.2) Create experience description Primaris 2 (english)
 
 POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
 Accept: application/json
 Content-Type: application/json
 
 {
-  "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Worked within an Nx Monorepo environment and configured Storybook for the isolated development, presentation and documentation of Angular components, streamlining the development of shared UI elements."
+  "ExperienceId": {{PrimarisExperienceId}},
+  "Description": "Design and development of business process automation solutions using C#, .NET, and UiPath, including system integrations, REST API communication, and data flow automation."
 }
 
-### 6.8) Create experience description APR System 8 (english)
+### 7.3) Create experience description Primaris 3 (english)
 
 POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
 Accept: application/json
 Content-Type: application/json
 
 {
-  "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Configured and maintained CI/CD pipelines and developed unit tests, automating software integration and delivery processes while improving code reliability."
+  "ExperienceId": {{PrimarisExperienceId}},
+  "Description": "Implementation of integrations with the National e-Invoicing System (KSeF), automating electronic invoicing operations and communication with external systems."
+}
+
+### 7.4) Create experience description Primaris 4 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{PrimarisExperienceId}},
+  "Description": "Design and development of a dedicated UiPath component library in C#, enabling integration with KSeF 2.0 and reuse of integration logic across multiple automation workflows."
+}
+
+### 7.5) Create experience description Primaris 5 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{PrimarisExperienceId}},
+  "Description": "Design and implementation of HR process automation solutions, streamlining data flows, repetitive tasks, and integrations between business systems."
+}
+
+### 7.6) Create experience description Primaris 6 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{PrimarisExperienceId}},
+  "Description": "Design and implementation of intelligent business process automation solutions using AI agents, integrating large language models with existing systems and APIs to automate complex tasks, process data, and support decision-making."
 }
 
 ###

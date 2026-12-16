@@ -10,7 +10,11 @@ public class ResumesService(AppDbContext context, ResumesMapper mapper)
 {
     public async Task<bool> Select(int resumeId)
     {
-        var entities = await context.Resumes.ToListAsync();
+        var currentResume = await context.Resumes.FirstOrDefaultAsync(resume => resume.ResumeId == resumeId);
+        if (currentResume is null) return false;
+        var entities = await context.Resumes
+            .Where(resume => resume.UserId == currentResume.UserId)
+            .ToListAsync();
         if (entities is null) return false;
         foreach (var entity in entities)
         {

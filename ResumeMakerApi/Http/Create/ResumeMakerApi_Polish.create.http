@@ -2,6 +2,7 @@
 @UserId = 1
 @ResumeId = 1
 @APRSystemExperienceId = 1
+@PrimarisExperienceId = 2
 
 ### 1) Create user (polish)
 
@@ -135,7 +136,7 @@ Content-Type: application/json
 
 {
   "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Projektowałem i rozwijałem aplikacje full-stack z wykorzystaniem Angular i ASP.NET Core, implementując warstwy frontendową i backendową oraz zapewniając komunikację między nimi za pośrednictwem API REST opartego na HTTP."
+  "Description": "Projektowanie i rozwój aplikacji full-stack w Angular i ASP.NET Core, obejmujący frontend, backend oraz integrację poprzez REST API (HTTP)."
 }
 
 ### 6.2) Create experience description APR System 2 (polish)
@@ -146,7 +147,7 @@ Content-Type: application/json
 
 {
   "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Analizowałem wymagania i założenia biznesowe, projektowałem modele domenowe oraz tworzyłem diagramy UML w Enterprise Architect, wykorzystując modelowanie wizualne do planowania architektury i logiki aplikacyjnej przed rozpoczęciem implementacji."
+  "Description": "Analiza wymagań biznesowych, projektowanie modeli domenowych i architektury aplikacji oraz tworzenie diagramów UML w Enterprise Architect."
 }
 
 ### 6.3) Create experience description APR System 3 (polish)
@@ -157,7 +158,7 @@ Content-Type: application/json
 
 {
   "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Tworzyłem rozbudowane interfejsy aplikacji webowych w Angular, projektując komponenty UI, formularze, widoki i mechanizmy interakcji oraz integrując je z usługami zewnętrznymi. Dbałem o spójność, modularność i reużywalność rozwiązań."
+  "Description": "Rozwój interfejsów Angular (komponenty, formularze, widoki, integracje z usługami zewnętrznymi) z naciskiem na modularność, spójność i reużywalność. Praca w Nx Monorepo i konfiguracja Storybook."
 }
 
 ### 6.4) Create experience description APR System 4 (polish)
@@ -168,7 +169,7 @@ Content-Type: application/json
 
 {
   "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Opracowałem i rozwijałem generator kodu, który na podstawie diagramów UML automatycznie generował szkielety projektów frontendowych i backendowych, znacząco skracając czas i obniżając koszty tworzenia nowych aplikacji."
+  "Description": "Opracowanie generatora kodu na podstawie diagramów UML, automatyzującego tworzenie szkieletów projektów frontendowych i backendowych, redukującego czas i koszty developmentu. Rozwój aplikacji do planowania legalnych tras off-road dla motocykli."
 }
 
 ### 6.5) Create experience description APR System 5 (polish)
@@ -179,40 +180,73 @@ Content-Type: application/json
 
 {
   "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Rozwijałem aplikację webową do planowania i wyznaczania legalnych tras off-road dla motocykli, implementując funkcjonalności frontendowe i backendowe wspierające planowanie tras zgodnych z ograniczeniami prawnymi."
+  "Description": "Tworzenie narzędzi developerskich, pakietów NPM i CLI (automatyzacja procesów zespołowych i operacji Git), niestandardowych reguł ESLint, testów jednostkowych oraz konfiguracja i rozwój CI/CD."
 }
 
-### 6.6) Create experience description APR System 6 (polish)
+### 7.1) Create experience description Primaris 1 (polish)
 
 POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
 Accept: application/json
 Content-Type: application/json
 
 {
-  "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Tworzyłem wewnętrzne narzędzia developerskie, pakiety NPM i narzędzia CLI automatyzujące procesy zespołowe, w tym operacje Git. Opracowałem również niestandardowe reguły ESLint standaryzujące formatowanie i jakość kodu."
+  "ExperienceId": {{PrimarisExperienceId}},
+  "Description": "Kompleksowa odpowiedzialność za cykl życia projektów, od koncepcji, analizy wymagań i konsultacji z klientami, przez projektowanie i implementację, po testowanie, wdrażanie oraz utrzymanie rozwiązań."
 }
 
-### 6.7) Create experience description APR System 7 (polish)
+### 7.2) Create experience description Primaris 2 (polish)
 
 POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
 Accept: application/json
 Content-Type: application/json
 
 {
-  "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Pracowałem w środowisku Nx Monorepo oraz skonfigurowałem Storybook do izolowanego tworzenia, prezentowania i dokumentowania komponentów Angular, usprawniając rozwój współdzielonych elementów UI."
+  "ExperienceId": {{PrimarisExperienceId}},
+  "Description": "Projektowanie i rozwój automatyzacji procesów biznesowych z wykorzystaniem C#, .NET i UiPath, obejmujących integrację systemów, komunikację poprzez REST API oraz automatyzację przepływów danych."
 }
 
-### 6.8) Create experience description APR System 8 (polish)
+### 7.3) Create experience description Primaris 3 (polish)
 
 POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
 Accept: application/json
 Content-Type: application/json
 
 {
-  "ExperienceId": {{APRSystemExperienceId}},
-  "Description": "Konfigurowałem i rozwijałem procesy CI/CD oraz tworzyłem testy jednostkowe, automatyzując integrację i dostarczanie oprogramowania oraz zwiększając niezawodność kodu."
+  "ExperienceId": {{PrimarisExperienceId}},
+  "Description": "Implementacja automatyzacji integracji z Krajowym Systemem e-Faktur (KSeF), obejmujących obsługę operacji związanych z fakturami elektronicznymi oraz komunikację z systemami zewnętrznymi."
+}
+
+### 7.4) Create experience description Primaris 4 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{PrimarisExperienceId}},
+  "Description": "Projektowanie i rozwój dedykowanej biblioteki komponentów UiPath w C#, umożliwiającej integrację z KSeF 2.0 oraz ponowne wykorzystanie logiki integracyjnej w różnych procesach automatyzacji."
+}
+
+### 7.5) Create experience description Primaris 5 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{PrimarisExperienceId}},
+  "Description": "Projektowanie i wdrażanie automatyzacji procesów HR, usprawniających przepływ danych, obsługę powtarzalnych zadań oraz integrację wykorzystywanych systemów biznesowych."
+}
+
+### 7.6) Create experience description Primaris 6 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/experiencedescriptions
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ExperienceId": {{PrimarisExperienceId}},
+  "Description": "Projektowanie i wdrażanie inteligentnych automatyzacji procesów biznesowych z wykorzystaniem agentów AI, integrujących modele językowe z istniejącymi systemami i API w celu automatyzacji złożonych zadań, przetwarzania danych oraz wspierania procesów decyzyjnych."
 }
 
 ###
