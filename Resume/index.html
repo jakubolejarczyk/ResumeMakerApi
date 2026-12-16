@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CV — Software Engineer | Angular &amp; ASP.NET</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-title">
+      <span class="toolbar-dot" aria-hidden="true"></span>
+      <span>Szablon CV <span class="toolbar-muted">/ dane z API</span></span>
+    </div>
+    <form class="user-selector" id="user-form">
+      <label for="user-index">Użytkownik</label>
+      <input id="user-index" name="userIndex" type="number" min="1" step="1" value="1" required>
+      <button type="submit">Wczytaj</button>
+      <span class="user-status" id="user-status" role="status" aria-live="polite" aria-atomic="true">Ładowanie danych...</span>
+    </form>
+    <button type="button" onclick="window.print()">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9V3h12v6M6 17H4V9h16v8h-2M6 14h12v7H6v-7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 11.5h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      Drukuj / Zapisz PDF
+    </button>
+  </div>
+
+  <div class="workspace">
+    <aside class="section-panel" aria-labelledby="panel-title" hidden>
+      <h2 id="panel-title">Widoczność sekcji</h2>
+      <p>Wybierz, co ma znaleźć się w CV.</p>
+      <div class="section-options">
+        <label><input type="checkbox" aria-controls="skills" checked> Umiejętności</label>
+        <label><input type="checkbox" aria-controls="education" checked> Edukacja</label>
+        <label><input type="checkbox" aria-controls="social" checked> Linki</label>
+        <label><input type="checkbox" aria-controls="about" checked> O mnie</label>
+        <label><input type="checkbox" aria-controls="experience" checked> Doświadczenie</label>
+        <label><input type="checkbox" aria-controls="consent" checked> Klauzula RODO</label>
+      </div>
+    </aside>
+
+  <main class="resume">
+    <header class="hero">
+      <div class="hero-main">
+        <h1><span id="first-name">Imię</span> <span id="last-name">Nazwisko</span></h1>
+        <p class="role" id="job-title">Ładowanie danych...</p>
+      </div>
+      <address class="contact">
+        <div><span id="email-label">E-mail</span><a id="email" href="mailto:">Ładowanie...</a></div>
+        <div><span id="phone-label">Telefon</span><a id="phone" href="tel:">Ładowanie...</a></div>
+        <div><span id="location-label">Adres</span><p id="location">Ładowanie...</p></div>
+      </address>
+    </header>
+
+    <div class="content">
+      <aside class="sidebar">
+        <section class="side-section" id="skills">
+          <div class="side-heading"><h2>Umiejętności</h2></div>
+          <div class="skill-group"><h3>FRONTEND</h3><p>Angular, TypeScript, RxJS, HTML, CSS / SCSS, projektowanie komponentów</p></div>
+          <div class="skill-group"><h3>BACKEND</h3><p>C#, ASP.NET Core, REST API, Entity Framework Core, uwierzytelnianie i autoryzacja</p></div>
+          <div class="skill-group"><h3>DANE I NARZĘDZIA</h3><p>SQL Server, PostgreSQL, Git, Docker, CI/CD</p></div>
+          <div class="skill-group"><h3>JAKOŚĆ</h3><p>Testy jednostkowe, code review, dostępność</p></div>
+          <div class="skill-group"><h3>JĘZYKI</h3><p>Polski — ojczysty<br>Angielski — poziom B2</p></div>
+        </section>
+        <section class="side-section education" id="education">
+          <div class="side-heading"><h2>Edukacja</h2></div>
+          <div id="education-list"><p class="education-empty">Ładowanie danych...</p></div>
+        </section>
+        <section class="side-section social" id="social">
+          <div class="side-heading"><h2>Linki</h2></div>
+          <div id="links-list"><p class="links-empty">Ładowanie linków...</p></div>
+        </section>
+      </aside>
+
+      <div class="primary">
+        <section class="section about" id="about">
+          <div class="section-heading"><h2>O mnie</h2><span class="heading-line"></span></div>
+          <p id="resume-summary">Ładowanie danych...</p>
+        </section>
+
+        <section class="section experience" id="experience">
+          <div class="section-heading"><h2>Doświadczenie</h2><span class="heading-line"></span></div>
+          <div id="experience-list"><p class="experience-empty">Ładowanie doświadczenia...</p></div>
+        </section>
+
+        <footer id="consent">
+          <p>Wyrażam zgodę na przetwarzanie przez [nazwa pracodawcy] moich danych osobowych zawartych w CV, w zakresie wykraczającym poza dane wymagane przepisami prawa, w celu przeprowadzenia rekrutacji na stanowisko, na które aplikuję. Przyjmuję do wiadomości, że zgodę mogę wycofać w dowolnym momencie, bez wpływu na zgodność z prawem przetwarzania dokonanego przed jej wycofaniem.</p>
+        </footer>
+      </div>
+    </div>
+  </main>
+  </div>
+</body>
+</html>
