@@ -249,4 +249,103 @@ Content-Type: application/json
   "Description": "Projektowanie i wdrażanie inteligentnych automatyzacji procesów biznesowych z wykorzystaniem agentów AI, integrujących modele językowe z istniejącymi systemami i API w celu automatyzacji złożonych zadań, przetwarzania danych oraz wspierania procesów decyzyjnych."
 }
 
+### 8.1) Create skill category 1 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Języki programowania"
+}
+
+### 8.2) Create skill category 2 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Frontend"
+}
+
+### 8.3) Create skill category 3 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Backend i bazy danych"
+}
+
+### 8.4) Create skill category 4 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "DevOps"
+}
+
+### 8.5) Create skill category 5 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Sztuczna inteligencja"
+}
+
+### 8.6) Create skill category 6 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Architektura oprogramowania"
+}
+
+### 8.7) Create skill category 7 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Testowanie"
+}
+
+### 8.8) Create skill category 8 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Narzędzia"
+}
+
+### 8.9) Create skill category 9 (polish)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Języki obce"
+}
+
 ###

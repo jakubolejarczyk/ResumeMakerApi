@@ -249,4 +249,104 @@ Content-Type: application/json
   "Description": "Design and implementation of intelligent business process automation solutions using AI agents, integrating large language models with existing systems and APIs to automate complex tasks, process data, and support decision-making."
 }
 
+
+### 8.1) Create skill category 1 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Programming Languages"
+}
+
+### 8.2) Create skill category 2 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Frontend"
+}
+
+### 8.3) Create skill category 3 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Backend & Databases"
+}
+
+### 8.4) Create skill category 4 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "DevOps"
+}
+
+### 8.5) Create skill category 5 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Artificial Intelligence"
+}
+
+### 8.6) Create skill category 6 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Software Architecture"
+}
+
+### 8.7) Create skill category 7 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Testing"
+}
+
+### 8.8) Create skill category 8 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Tools"
+}
+
+### 8.9) Create skill category 9 (english)
+
+POST {{ResumeMakerApi_HostAddress}}/skillcategories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ResumeId": {{ResumeId}},
+  "Name": "Languages"
+}
+
 ###

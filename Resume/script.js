@@ -68,6 +68,17 @@ function isUserEducation(educations) {
   );
 }
 
+function isSkillCategories(categories, resumeId) {
+  return Array.isArray(categories) && categories.every(category =>
+    category !== null
+      && typeof category === 'object'
+      && Number.isSafeInteger(category.skillCategoryId)
+      && category.resumeId === resumeId
+      && typeof category.name === 'string'
+      && Number.isSafeInteger(category.position)
+  );
+}
+
 function isUserResumes(resumes) {
   return Array.isArray(resumes) && resumes.every(resume =>
     resume !== null
@@ -145,7 +156,7 @@ function detectLanguage(text, fallback = 'pl') {
     : polishScore > englishScore ? 'pl' : 'en';
 }
 
-function updateSectionHeadings(profile, resume, links, educations, experiences) {
+function updateSectionHeadings(profile, resume, links, educations, experiences, skillCategories) {
   const defaultLanguage = detectLanguage(resume.summary);
   const contentBySection = {
     about: resume.summary,
@@ -154,9 +165,7 @@ function updateSectionHeadings(profile, resume, links, educations, experiences) 
       experience.jobTitle,
       ...experience.descriptions.map(item => item.description)
     ]).join(' '),
-    skills: [...document.querySelectorAll('#skills .skill-group')]
-      .map(group => group.textContent)
-      .join(' '),
+    skills: skillCategories.map(category => category.name).join(' '),
     education: educations.map(education =>
       `${education.institutionName} ${education.fieldOfStudy} ${education.degree}`
     ).join(' '),
@@ -218,6 +227,32 @@ function renderUserResume(resume) {
   document.getElementById('resume-summary').textContent = resume.summary;
 }
 
+function renderSkillCategories(categories) {
+  const skillsList = document.getElementById('skills-list');
+  const orderedCategories = categories
+    .slice()
+    .sort((a, b) => a.position - b.position);
+
+  skillsList.replaceChildren();
+  if (orderedCategories.length === 0) {
+    const emptyMessage = document.createElement('p');
+    emptyMessage.className = 'skills-empty';
+    emptyMessage.textContent = 'Brak kategorii umiejętności.';
+    skillsList.append(emptyMessage);
+    return;
+  }
+
+  for (const category of orderedCategories) {
+    const group = document.createElement('div');
+    group.className = 'skill-group';
+
+    const name = document.createElement('h3');
+    name.textContent = category.name;
+    group.append(name);
+    skillsList.append(group);
+  }
+}
+
 function showResumeUnavailable() {
   document.getElementById('job-title').textContent = 'Brak wybranego CV';
   document.getElementById('resume-summary').textContent = 'Brak wybranego CV dla tego użytkownika.';
@@ -233,6 +268,8 @@ function showResumeUnavailable() {
   experienceMessage.className = 'experience-empty';
   experienceMessage.textContent = 'Wybierz CV, aby wyświetlić doświadczenie.';
   experienceList.replaceChildren(experienceMessage);
+
+  renderSkillCategories([]);
 }
 
 function renderUserLinks(links) {
@@ -340,15 +377,19 @@ function renderUserExperiences(experiences, fallbackLanguage) {
 
     const date = document.createElement('p');
     date.className = 'date';
-    const startYear = new Date(experience.startDate).getFullYear();
     const experienceLanguage = detectLanguage(
       experience.descriptions.map(item => item.description).join(' '),
       fallbackLanguage
     );
-    const endYear = experience.endDate === null
+    const dateFormatter = new Intl.DateTimeFormat(
+      experienceLanguage === 'en' ? 'en-US' : 'pl-PL',
+      { month: 'long', year: 'numeric' }
+    );
+    const startDate = dateFormatter.format(new Date(experience.startDate));
+    const endDate = experience.endDate === null
       ? experienceLanguage === 'en' ? 'PRESENT' : 'OBECNIE'
-      : new Date(experience.endDate).getFullYear();
-    date.textContent = `${startYear} — ${endYear}`;
+      : dateFormatter.format(new Date(experience.endDate));
+    date.textContent = `${startDate} — ${endDate}`;
     top.append(companyDetails, date);
     entry.append(top);
 
@@ -429,9 +470,10 @@ async function loadUserProfile(userIndex) {
       return;
     }
 
-    const [educationResponse, experienceResponse] = await Promise.all([
+    const [educationResponse, experienceResponse, skillCategoriesResponse] = await Promise.all([
       fetch(`http://localhost:5145/api/educations/parent/${selectedResume.resumeId}`, { headers }),
-      fetch(`http://localhost:5145/api/experiences/parent/${selectedResume.resumeId}`, { headers })
+      fetch(`http://localhost:5145/api/experiences/parent/${selectedResume.resumeId}`, { headers }),
+      fetch(`http://localhost:5145/api/skillcategories/parent/${selectedResume.resumeId}`, { headers })
     ]);
     if (!educationResponse.ok) {
       throw new Error(educationResponse.status === 404
@@ -445,6 +487,12 @@ async function loadUserProfile(userIndex) {
         : `API zwróciło błąd HTTP ${experienceResponse.status} podczas pobierania doświadczenia.`);
     }
 
+    if (!skillCategoriesResponse.ok) {
+      throw new Error(skillCategoriesResponse.status === 404
+        ? 'Nie znaleziono kategorii umiejętności dla wybranego CV.'
+        : `API zwróciło błąd HTTP ${skillCategoriesResponse.status} podczas pobierania kategorii umiejętności.`);
+    }
+
     const educations = await educationResponse.json();
     if (!isUserEducation(educations)) {
       throw new Error('API zwróciło nieprawidłowe dane edukacyjne.');
@@ -453,6 +501,11 @@ async function loadUserProfile(userIndex) {
     const experiences = await experienceResponse.json();
     if (!isUserExperiences(experiences)) {
       throw new Error('API zwróciło nieprawidłowe dane o doświadczeniu.');
+    }
+
+    const skillCategories = await skillCategoriesResponse.json();
+    if (!isSkillCategories(skillCategories, selectedResume.resumeId)) {
+      throw new Error('API zwróciło nieprawidłowe dane kategorii umiejętności.');
     }
 
     const experiencesWithDescriptions = await Promise.all(experiences.map(async experience => {
@@ -478,6 +531,7 @@ async function loadUserProfile(userIndex) {
     renderUserResume(selectedResume);
     renderUserLinks(links);
     renderUserEducation(educations);
+    renderSkillCategories(skillCategories);
     renderUserExperiences(
       experiencesWithDescriptions,
       detectLanguage(selectedResume.summary)
@@ -487,7 +541,8 @@ async function loadUserProfile(userIndex) {
       selectedResume,
       links,
       educations,
-      experiencesWithDescriptions
+      experiencesWithDescriptions,
+      skillCategories
     );
     setUserStatus(`Wczytano użytkownika ${profile.userId}.`, false);
   } catch (error) {
