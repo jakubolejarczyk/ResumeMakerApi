@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261217113138_Init";
+    public override string LastMigrationId => "20261218124303_Init";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -408,36 +408,30 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 var skillId = b.Property<int>("SkillId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int")
-                    .HasColumnName("skill_id")
-                    .HasColumnOrder(0);
+                    .HasColumnName("skill_id");
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(skillId);
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("created_at")
-                    .HasColumnOrder(3);
+                    .HasColumnName("created_at");
 
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("name")
-                    .HasColumnOrder(1);
+                    .HasColumnName("name");
 
-                b.Property<int>("Order")
+                b.Property<int>("Position")
                     .HasColumnType("int")
-                    .HasColumnName("order")
-                    .HasColumnOrder(2);
+                    .HasColumnName("position");
 
                 b.Property<int>("SkillCategoryId")
                     .HasColumnType("int")
-                    .HasColumnName("skill_category_id")
-                    .HasColumnOrder(5);
+                    .HasColumnName("skill_category_id");
 
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("updated_at")
-                    .HasColumnOrder(4);
+                    .HasColumnName("updated_at");
 
                 b.HasKey("SkillId");
 

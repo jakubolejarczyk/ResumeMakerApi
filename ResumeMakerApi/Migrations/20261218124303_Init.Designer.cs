@@ -12,8 +12,8 @@ using ResumeMakerApi.Source.Contexts;
 namespace ResumeMakerApi.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261217113138_Init")]
-partial class _20261217113138_Init
+[Migration("20261218124303_Init")]
+partial class _20261218124303_Init
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -406,36 +406,30 @@ partial class _20261217113138_Init
                 var skillId = b.Property<int>("SkillId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int")
-                    .HasColumnName("skill_id")
-                    .HasColumnOrder(0);
+                    .HasColumnName("skill_id");
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(skillId);
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("created_at")
-                    .HasColumnOrder(3);
+                    .HasColumnName("created_at");
 
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)")
-                    .HasColumnName("name")
-                    .HasColumnOrder(1);
+                    .HasColumnName("name");
 
-                b.Property<int>("Order")
+                b.Property<int>("Position")
                     .HasColumnType("int")
-                    .HasColumnName("order")
-                    .HasColumnOrder(2);
+                    .HasColumnName("position");
 
                 b.Property<int>("SkillCategoryId")
                     .HasColumnType("int")
-                    .HasColumnName("skill_category_id")
-                    .HasColumnOrder(5);
+                    .HasColumnName("skill_category_id");
 
                 b.Property<DateTime>("UpdatedAt")
                     .HasColumnType("datetime2")
-                    .HasColumnName("updated_at")
-                    .HasColumnOrder(4);
+                    .HasColumnName("updated_at");
 
                 b.HasKey("SkillId");
 

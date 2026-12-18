@@ -10,6 +10,7 @@ public static class InitMappers
         builder.Services.AddScoped<LinksMapper>();
         builder.Services.AddScoped<ResumesMapper>();
         builder.Services.AddScoped<SkillCategoriesMapper>();
+        builder.Services.AddScoped<SkillsMapper>();
         builder.Services.AddScoped<UsersMapper>();
     }
 }
